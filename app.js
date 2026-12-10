@@ -132,8 +132,8 @@ function render(){
   let html;
   if(!authed)html=vLogin();
   else if(!loaded)html='<div class="section"><p class="muted">Loading the tracker…</p></div>';
-  else if(!Object.keys(S.metrics).length&&!Object.keys(S.athletes).length)html=`<div class="section login card"><div class="eyebrow">No data yet</div><h1>Nothing saved yet</h1><p class="muted">The EMPWR data repository is empty. Add an organization and a team in Roster to get started.</p><button type="button" class="btn red" data-act="go-tab" data-id="roster">Open Roster</button></div>`;
-  else html=(U.tab==='home'?vHome():homeBar()+({capture:vCapture,report:vReport,racks:vRacks,roster:vRoster,data:vData}[U.tab]||vHome)());
+  else if(!moveIn&&!Object.keys(S.metrics).length&&!Object.keys(S.athletes).length)html=`<div class="section login card"><div class="eyebrow">No data yet</div><h1>Nothing saved yet</h1><p class="muted">The EMPWR data repository is empty. Add an organization and a team in Roster to get started.</p><button type="button" class="btn red" data-act="go-tab" data-id="roster">Open Roster</button></div>`;
+  else html=(U.tab==='home'?moveInBanner()+vHome():homeBar()+({capture:vCapture,report:vReport,racks:vRacks,roster:vRoster,data:vData}[U.tab]||vHome)());
   const keep={};app.querySelectorAll('input[type=text],input[type=password],textarea').forEach(el=>{const k=fieldKey(el);if(k)keep[k]=el.value});
   app.innerHTML=html;
   app.querySelectorAll('input[type=text],input[type=password],textarea').forEach(el=>{const k=fieldKey(el);if(k&&k in keep&&!el.dataset.fresh)el.value=keep[k]});
@@ -539,6 +539,8 @@ app.addEventListener('click',async e=>{
   else if(act==='make-card'){const a=S.athletes[U.rcAthleteId];if(a){b.disabled=true;try{await makeCard(a)}catch(er){console.warn(er);toast('Could not make the card')}b.disabled=false}return}
   else if(act==='hk-go'){if(hkImp)await runHawkinImport();return}
   else if(act==='hk-clear'){hkImp=null}
+  else if(act==='move-in'){b.disabled=true;await runMoveIn();return}
+  else if(act==='move-skip'){moveIn=null}
   else if(act==='rk-reset'){try{S.plans[U.rackTeamId]={overrides:{}};await dset('plans',U.rackTeamId,{overrides:{},updatedAt:Date.now()})}catch(er){writeErr(er)}}
   else if(act==='del-ask'){pending.del=b.dataset.col+':'+id}
   else if(act==='del-no'){pending.del=null}
@@ -715,6 +717,24 @@ async function runHawkinImport(){
     Object.keys(g.byDate).forEach(d=>{const e=hkArr.find(x=>x.d===d);if(e)e.t=g.byDate[d];else hkArr.push({d,t:g.byDate[d]})});hkArr.sort((x,y)=>x.d<y.d?-1:1);
     const a=S.athletes[g.aid];const doc=Object.assign({},cur,{athleteId:g.aid,metricId:g.mid,teamId:cur.teamId||(a?a.teamId:''),hk:hkArr,updatedAt:Date.now()});delete doc.id;S.logs[k]=Object.assign({id:k},doc);jobs.push(dset('logs',k,doc));n++}
   try{await Promise.all(jobs);toast('Hawkin results added for '+n+' athlete records');hkImp=null;render()}catch(er){writeErr(er)}
+}
+
+/* ---------- one-time move from the old Netlify hub ---------- */
+const OLD_HUB='https://empwr-athlete-tracker.netlify.app';let moveIn=null;
+if(/[?&]import=1/.test(location.search)){
+  window.addEventListener('message',e=>{if(e.origin!==OLD_HUB||!e.data||e.data.type!=='empwr-export'||!e.data.state)return;moveIn=e.data.state;U.tab='home';render()});
+  if(window.opener)try{window.opener.postMessage({type:'empwr-ready'},OLD_HUB)}catch(e){}
+}
+function moveInBanner(){if(!moveIn)return'';const n=k=>Object.keys(moveIn[k]||{}).length;
+  return `<div class="section"><div class="card"><div class="eyebrow">Move from the old hub</div><h2>Bring over ${n('athletes')} athletes and ${n('logs')} result records</h2><p class="muted" style="font-size:13px">Teams, athletes, tests, Hawkin results and rack plans from the Netlify hub. Anything already saved here stays.</p><div class="row"><button type="button" class="btn red" data-act="move-in">Bring it over</button><button type="button" class="btn ghost" data-act="move-skip">Not now</button></div></div></div>`}
+async function runMoveIn(){
+  const st=moveIn;let n=0;const jobs=[];const strip=['shareToken','accessCode','portalOn','portalAccess','email'];
+  for(const col of COLS){const src=st[col]||{};for(const id of Object.keys(src)){if(col==='config'&&id==='claude-import')continue;
+    let doc=Object.assign({},src[id]);delete doc.id;strip.forEach(k=>delete doc[k]);
+    if(col==='logs'&&S.logs[id])doc=mergeLog(Object.assign({},S.logs[id]),doc);else if(S[col][id]&&col!=='logs')continue;
+    S[col][id]=Object.assign({id},doc);jobs.push(dset(col,id,doc));n++}}
+  toast('Moving '+n+' records…');render();
+  try{await Promise.all(jobs);moveIn=null;toast('Moved '+n+' records into GitHub');history.replaceState(null,'',location.pathname);render()}catch(er){writeErr(er)}
 }
 
 /* ---------- boot ---------- */
