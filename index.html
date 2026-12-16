@@ -304,6 +304,9 @@ body.tvmode .wrap{max-width:none;padding:0}
 .tbframe span{font-family:var(--display);font-size:13px;letter-spacing:.08em;color:var(--muted)}
 .devics{display:inline-flex;gap:6px;align-items:center}.devic{height:1.1em;width:auto;max-width:2.2em;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
 .vbtdev{display:grid;gap:8px}.vbtdev figure{margin:0;display:flex;flex-direction:column;gap:4px;align-items:stretch}.vbtdev .mrphoto{min-height:0;aspect-ratio:1}.vbtdev .mrphoto img{object-position:50% 75%}.vbtdev img[src$=".png"]{object-fit:contain;padding:8px;background:var(--surface2)}.vbtdev figcaption{font-size:11px;font-weight:700;line-height:1.25;color:var(--ink2)}.vbtdev .btn{justify-content:center}
+.tile .tnum{font-family:var(--display);font-size:clamp(30px,6vw,44px);line-height:1;letter-spacing:.02em;color:var(--ink)}.tile .tnum small{font-size:.45em;margin-left:4px;color:var(--muted)}.tile .tnum.pb{color:var(--good)}.tile[aria-pressed="true"] .tnum,.tile[aria-pressed="true"] .tnum small{color:inherit}
+.justnow{border-radius:18px;background:var(--onyx);color:#fff;padding:18px 22px;display:grid;gap:4px;text-align:center;border:4px solid transparent}.justnow.pb{border-color:var(--good);animation:pb 1.2s ease}
+.justnow .jn-name{font-family:var(--display);font-size:clamp(28px,6vw,56px);letter-spacing:.04em;line-height:1}.justnow .jn-val{font-family:var(--display);font-size:clamp(64px,13vw,130px);line-height:.9;color:#EF6A5D}@media (min-width:760px){.justnow{grid-template-columns:1fr auto;align-items:center;text-align:left;column-gap:24px}.justnow .jn-sub{grid-column:1}.justnow .jn-val{grid-row:1/3;grid-column:2}}.justnow .jn-val small{font-size:.3em;margin-left:.2em;color:#9AA1AF}.justnow .jn-sub{font-size:clamp(13px,2vw,20px);color:#C9CDD6}.justnow .jn-sub b{color:#43C47F}
 .gdia{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);color:var(--ink)}.gdia svg{width:100%;height:auto;display:block}.gdia svg text{font-family:var(--body)}.gdia figcaption{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:6px}
 </style>
 
@@ -542,11 +545,12 @@ function vCapture(){
   const roster=rosterOf(t.id);
   const todayOf=x=>{const e=series(x.id,m.id).find(p=>p.d===U.date);return e||null};
   const done=roster.filter(todayOf).length;
+  h+=justNow(m,roster);
   h+=`<div class="section capstep"><div class="row" style="justify-content:space-between"><h2>Athlete</h2><span class="chip">${done} / ${roster.length} tested ${esc(fmtDate(U.date))}</span></div><div class="grid g-tiles">`;
   h+=roster.map(x=>{const e=todayOf(x);const tb=e?e.v:null;
     const prior=series(x.id,m.id).filter(p=>p.d<U.date);let pb=null;prior.forEach(p=>{if(isBetter(m,p.v,pb))pb=p.v});
     const isPB=tb!=null&&prior.length&&m.better!=='none'&&isBetter(m,tb,pb);
-    return `<button class="tile" data-act="pick-athlete" data-id="${x.id}" aria-pressed="${x.id===U.athleteId}"><span class="t">${esc(fullName(x))}</span><span class="s">${esc(x.position||'')}</span>${tb!=null?`<span class="chip ${isPB?'good':''}">${fmt(m,tb)} ${esc(m.unit)}${isPB?' · PB':''}${e.t.length>1?' · '+e.t.length+' reps':''}</span>`:''}</button>`}).join('');
+    return `<button class="tile" data-act="pick-athlete" data-id="${x.id}" aria-pressed="${x.id===U.athleteId}"><span class="t">${esc(fullName(x))}</span><span class="s">${esc(x.position||'')}</span>${tb!=null?`<span class="tnum ${isPB?'pb':''}">${fmt(m,tb)}<small>${esc(m.unit)}</small></span>${isPB||e.t.length>1?`<span class="chip ${isPB?'good':''}">${isPB?'PB':''}${isPB&&e.t.length>1?' · ':''}${e.t.length>1?e.t.length+' reps':''}</span>`:''}`:''}</button>`}).join('');
   h+=`</div>${roster.length?'':'<div class="empty">No athletes on this team yet. Add them in Roster.</div>'}</div>`;
   h+=sheetStatus(t.id,U.date);
   if(a)h+=entryPanel(m,a);
@@ -797,6 +801,10 @@ function latestBW(aid){let best=null;['hq_weight_lb','bodyweight'].forEach(id=>{
 function sledLine(a,m){const bw=latestBW(a.id);if(!bw)return `<div class="banner">No body weight on file for ${esc(a.first||'this athlete')}. Record it in Hockey Québec Tests, Height and Weight, to get a suggested load.</div>`;
   const tot=Math.round(bw.v*m.sledPct/100/5)*5,sw=+sv('sledW_'+(m.sledType||'drag'),0)||0,add=Math.max(0,tot-sw);
   return `<div class="mi" style="padding:10px 14px;gap:12px"><div><div class="eyebrow">Load the sled to</div><div class="big">${tot} lb</div></div><div style="font-size:13px;color:var(--ink2)">${m.sledPct}% of ${fmt({dec:0},bw.v)} lb body weight (${esc(fmtDate(bw.d))}), to the nearest 5 lb.${sw?`<br><b>Add ${add} lb of plates</b> to the ${sw} lb ${m.sledType==='sklz'?'SKLZ sled':'drag sled'}.`:''}</div></div>`}
+function justNow(m,roster){const J=pending.justSaved;if(!J||J.mid!==m.id||Date.now()-J.ts>15*60000)return '';const a=S.athletes[J.aid];if(!a||!roster.some(x=>x.id===a.id))return '';
+  const e=series(a.id,m.id).find(p=>p.d===U.date);if(!e)return '';const prior=series(a.id,m.id).filter(p=>p.d<U.date);let pb=null;prior.forEach(p=>{if(isBetter(m,p.v,pb))pb=p.v});
+  const isPB=prior.length&&m.better!=='none'&&isBetter(m,e.v,pb);const last=J.vals&&J.vals.length?J.vals[J.vals.length-1]:null;
+  return `<div class="section"><div class="justnow ${isPB?'pb':''}"><div class="jn-name">${esc(fullName(a))}</div><div class="jn-val">${fmt(m,last!=null?last:e.v)}<small>${esc(m.unit)}</small></div><div class="jn-sub">${isPB?'<b>NEW PERSONAL BEST</b> · ':''}${e.t.length>1?`Best today ${fmt(m,e.v)} ${esc(m.unit)} · ${e.t.length} reps`:''}${pb!=null&&!isPB?`${e.t.length>1?' · ':''}PB ${fmt(m,pb)} ${esc(m.unit)}`:''}</div></div></div>`}
 function sprintStart(){const v=sv('sprintStart','std');return SPRINT_STARTS[v]?v:'std'}
 function sprintSplitField(d,base,nm){const sp=+sv('sprintSplit',0);if(!sp||sp>=d)return[];
   return[{id:`${base}_split${sp}`,short:`${sp} yd split`,doc:{name:`${nm}: ${sp} yd Split`,unit:'s',better:'lower',cat:'speed',dec:2,order:10+d/100+0.00001,hockey:'Your first strides inside the full sprint.',what:`Split time at the ${sp} yard gate during the ${d} yard run.`}}]}
@@ -1298,7 +1306,7 @@ async function saveEntry(quiet){
       const td=all.find(p=>p.d===U.date);const nb=bestOf(m,vals.concat(td?td.t:[]));
       pending.pbFlash=(!(m.agg==='drop'&&vals.length+(td?td.t.length:0)<(m.reps||10)))&&(prior.length&&m.better!=='none'&&isBetter(m,nb,pb)&&(!td||isBetter(m,nb,td.v)||!isBetter(m,td.v,pb)))?aid+m.id:null}
     inp.value='';document.querySelectorAll('.xin').forEach(el=>el.value='');
-    try{if(vals.length)await addTrials(aid,m.id,U.date,vals);for(const [id,v] of extras)await addTrials(aid,id,U.date,v);if(!quiet)render();if(!pending.pbFlash)toast(quiet?'Saved '+(fullName(S.athletes[aid])||''):'Saved')}catch(er){writeErr(er)}
+    try{if(vals.length)await addTrials(aid,m.id,U.date,vals);for(const [id,v] of extras)await addTrials(aid,id,U.date,v);if(vals.length)pending.justSaved={aid,mid:m.id,vals:vals.slice(),ts:Date.now()};if(!quiet)render();if(!pending.pbFlash)toast(quiet?'Saved '+(fullName(S.athletes[aid])||''):'Saved')}catch(er){writeErr(er)}
     return true;
 }
 
