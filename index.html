@@ -209,7 +209,7 @@ nav.tabs{display:none!important}
 .hbtn.chooser .ht{font-size:24px}
 .hbtn.chooser.txt .ht{font-size:16px}
 .hbtn.chooser.custom .hs{font-size:10px}
-.hbtn.chooser.custom input{font-size:18px;max-width:70px;padding:0 4px}
+.hbtn.chooser.custom input{font-size:18px;max-width:70px;padding:0 4px;color:var(--ink)!important;background:var(--bg)!important;border:1px solid var(--line)}
 .rtimer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--surface)}
 .rclock{display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--ink2);flex-wrap:wrap}
 .rclock .big{font-size:44px;color:var(--accentInk);min-width:1.6ch}
@@ -307,6 +307,23 @@ body.tvmode .wrap{max-width:none;padding:0}
 .tile .tnum{font-family:var(--display);font-size:clamp(30px,6vw,44px);line-height:1;letter-spacing:.02em;color:var(--ink)}.tile .tnum small{font-size:.45em;margin-left:4px;color:var(--muted)}.tile .tnum.pb{color:var(--good)}.tile[aria-pressed="true"] .tnum,.tile[aria-pressed="true"] .tnum small{color:inherit}
 .justnow{border-radius:18px;background:var(--onyx);color:#fff;padding:18px 22px;display:grid;gap:4px;text-align:center;border:4px solid transparent}.justnow.pb{border-color:var(--good);animation:pb 1.2s ease}
 .justnow .jn-name{font-family:var(--display);font-size:clamp(28px,6vw,56px);letter-spacing:.04em;line-height:1}.justnow .jn-val{font-family:var(--display);font-size:clamp(64px,13vw,130px);line-height:.9;color:#EF6A5D}@media (min-width:760px){.justnow{grid-template-columns:1fr auto;align-items:center;text-align:left;column-gap:24px}.justnow .jn-sub{grid-column:1}.justnow .jn-val{grid-row:1/3;grid-column:2}}.justnow .jn-val small{font-size:.3em;margin-left:.2em;color:#9AA1AF}.justnow .jn-sub{font-size:clamp(13px,2vw,20px);color:#C9CDD6}.justnow .jn-sub b{color:#43C47F}
+.rlist{display:flex;flex-direction:column;gap:6px}
+.rl-head,.rl-row{display:grid;grid-template-columns:62px minmax(120px,1.3fr) minmax(90px,.8fr) 1.6fr;align-items:center;gap:10px}
+.rl-head{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);padding:0 12px}
+.rl-row{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;text-align:left;cursor:pointer;min-height:56px;color:var(--ink)}
+.rl-row[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rl-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rl-name{font-weight:700;font-size:16px;line-height:1.2}
+.rl-best,.rl-today b{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);line-height:1;font-weight:400;letter-spacing:.02em}
+.rl-best small,.rl-today small{font-family:var(--body);font-size:11px;margin-left:3px;opacity:.7}
+.rl-today{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.rl-today b{opacity:.55}.rl-today b.best,.rl-today b:only-of-type{opacity:1}.rl-today b.pb{color:var(--good)}.rl-today i{font-style:normal;font-size:12px;opacity:.75}.rl-today .pbtag{color:var(--good);font-weight:700}
+.rl-row[aria-pressed="true"] .rl-today b.pb,.rl-row[aria-pressed="true"] .pbtag{color:#43C47F}
+.rl-st{font-size:10px;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:3px 0;text-align:center}.rl-st.now{background:var(--accent);color:#fff}.rl-st.next{border:1.5px solid var(--ink2);color:var(--ink2)}.rl-st.done{color:var(--good);font-size:18px}
+.rl-row[aria-pressed="true"] .rl-st.now{background:var(--accent)}
+@media (max-width:560px){.rl-head,.rl-row{grid-template-columns:46px 1fr 70px 1.1fr;gap:6px}.rl-name{font-size:14px}}
+.repbig{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);border-radius:12px;padding:4px 10px;font-family:var(--display);font-size:clamp(28px,4vw,40px);line-height:1.1;background:var(--surface)}
+.repbig small{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.repbig button{border:0;background:none;color:var(--muted);font-size:20px;cursor:pointer;padding:0 2px}
 .gdia{margin:0;border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--surface);color:var(--ink)}.gdia svg{width:100%;height:auto;display:block}.gdia svg text{font-family:var(--body)}.gdia figcaption{font-size:13px;color:var(--ink2);line-height:1.55;margin-top:6px}
 </style>
 
@@ -549,13 +566,21 @@ function vCapture(){
   const todayOf=x=>{const e=series(x.id,m.id).find(p=>p.d===U.date);return e||null};
   const done=roster.filter(todayOf).length;
   h+=justNow(m,roster);
-  h+=`<div class="section capstep"><div class="row" style="justify-content:space-between"><h2>Athlete</h2><span class="chip">${done} / ${roster.length} tested ${esc(fmtDate(U.date))}</span></div><div class="grid g-tiles">`;
+  const curI=roster.findIndex(x=>x.id===U.athleteId);const nextId=roster.length?(curI>=0?roster[(curI+1)%roster.length].id:(roster.find(x=>!todayOf(x))||{}).id):null;
+  const bike=!!avgwId();
+  h+=`<div class="section capstep"><div class="row" style="justify-content:space-between"><h2>Athlete</h2><span class="chip">${done} / ${roster.length} tested ${esc(fmtDate(U.date))}</span></div>
+   <div class="rlist"><div class="rl-head"><span></span><span>Athlete</span><span>Best</span><span>Today</span></div>`;
   h+=roster.map(x=>{const e=todayOf(x);const tb=e?e.v:null;
     const prior=series(x.id,m.id).filter(p=>p.d<U.date);let pb=null;prior.forEach(p=>{if(isBetter(m,p.v,pb))pb=p.v});
     const isPB=tb!=null&&prior.length&&m.better!=='none'&&isBetter(m,tb,pb);
-    const wk=avgwId()?wpkOn(x.id,U.date):null;
-    return `<button class="tile" data-act="pick-athlete" data-id="${x.id}" aria-pressed="${x.id===U.athleteId}"><span class="t">${esc(fullName(x))}</span><span class="s">${esc(x.position||'')}</span>${wk!=null?`<span class="tnum">${wk.toFixed(2)}<small>W/kg</small></span><span class="s">${fmt(m,tb)} ${esc(m.unit)}</span>`:tb!=null?`<span class="tnum ${isPB?'pb':''}">${fmt(m,tb)}<small>${esc(m.unit)}</small></span>${isPB||e.t.length>1?`<span class="chip ${isPB?'good':''}">${isPB?'PB':''}${isPB&&e.t.length>1?' · ':''}${e.t.length>1?e.t.length+' reps':''}</span>`:''}`:''}</button>`}).join('');
+    const wk=bike?wpkOn(x.id,U.date):null,bwk=bike?bestWpk(x.id):null;
+    const st=x.id===U.athleteId?'<span class="rl-st now">NOW</span>':x.id===nextId?'<span class="rl-st next">NEXT</span>':e?'<span class="rl-st done">✓</span>':'<span></span>';
+    const best=bike?(bwk!=null?`${bwk.toFixed(2)}<small>W/kg</small>`:(pb!=null?`${fmt(m,pb)}<small>${esc(m.unit)}</small>`:'<span class="muted">-</span>')):(pb!=null?`${fmt(m,pb)}<small>${esc(m.unit)}</small>`:'<span class="muted">-</span>');
+    const today=!e?'':bike&&wk!=null?`<b>${wk.toFixed(2)}<small>W/kg</small></b><i>${fmt(m,tb)} ${esc(m.unit)}</i>`
+      :e.t.map(v=>`<b class="${v===tb&&e.t.length>1?'best':''} ${v===tb&&isPB?'pb':''}">${fmt(m,v)}</b>`).join('')+(isPB?'<i class="pbtag">PB</i>':'');
+    return `<button class="rl-row" data-act="pick-athlete" data-id="${x.id}" aria-pressed="${x.id===U.athleteId}">${st}<span class="rl-name">${esc(fullName(x))}</span><span class="rl-best">${best}</span><span class="rl-today">${today}</span></button>`}).join('');
   h+=`</div>${roster.length?'':'<div class="empty">No athletes on this team yet. Add them in Roster.</div>'}</div>`;
+
   h+=sheetStatus(t.id,U.date);
   if(a)h+=entryPanel(m,a);
   return h;
@@ -604,7 +629,7 @@ function entryPanel(m,a){
    ${extras.length?`${EQ?'':'<div class="xrow">'}${extras.map(x=>`<label class="f">${esc(extraLabel(x))} (${esc(x.unit)})${exToday(x)?` <span class="chip">today ${esc(exToday(x))}</span>`:''}<input type="text" inputmode="decimal" id="x_${x.id}" form="valForm" class="xin" placeholder="${esc(x.unit)}"></label>`).join('')}</div>`:(EQ?'</div>':'')}
    <div class="bigbtns"><button class="btn red" type="submit" form="valForm">Save</button><button type="button" class="btn" data-act="next-athlete">Next athlete →</button></div>
    <div class="row" style="justify-content:space-between">
-     <div class="row">${reps.map((r,i)=>`<span class="chip">${isDrop?'Sprint':'Rep'} ${i+1}: ${rf(r)} <button type="button" class="btn ghost sm" style="padding:0 6px;border:0" data-act="del-rep" data-i="${i}" aria-label="Remove rep ${i+1}">×</button></span>`).join('')}${!reps.length?`<span class="muted" style="font-size:12px">${isDrop?'Enter each sprint time as it happens, or all 10 at once with spaces.':'Enter each rep. Best rep counts.'}</span>`:''}</div>
+     <div class="row">${reps.map((r,i)=>`<span class="repbig"><small>${isDrop?'Sprint':'Rep'} ${i+1}</small>${rf(r)}<button type="button" data-act="del-rep" data-i="${i}" aria-label="Remove rep ${i+1}">×</button></span>`).join('')}${!reps.length?`<span class="muted" style="font-size:12px">${isDrop?'Enter each sprint time as it happens, or all 10 at once with spaces.':'Enter each rep. Best rep counts.'}</span>`:''}</div>
      <div class="row"><button type="button" class="btn ghost sm" data-act="close-athlete">Close</button></div>
    </div></div>`;
 }
@@ -696,7 +721,7 @@ const SETUP={
   hansen:{rows:[{key:'hzDist',label:'Sprint distance',opts:[10,15,20],f:v=>v+' yd',def:10,custom:'yd'},{key:'hzEvery',label:'A new rep starts every',opts:[6,10,20,0],f:v=>+v?v+' s':'Self-paced',def:6,custom:'s'},{key:'hzReps',label:'Reps in the set',opts:[10,5],f:v=>v+' reps',def:10,custom:'reps'}]},
   rsa:{rows:[{key:'rsaDist',label:'Sprint distance',opts:[10],f:v=>v+' yd',def:10,custom:'yd'},{key:'rsaRest',label:'A new sprint starts every',opts:[20,30,45],f:v=>v+' s',def:30,custom:'s'}]},
   sprint:{rows:[{key:'sprintStart',label:'Start',opts:['std','hk','lat','xo','fly','curve'],f:v=>SPRINT_STARTS[v].name,def:'std'},{key:'sprintDist',label:'Timed distance',opts:[5,10,20,30,40],f:v=>v+' yd',def:10,custom:'yd'},{key:'sprintLead',label:'Run-in before the first gate',opts:[5,10,15,20],f:v=>v+' yd',def:10,custom:'yd',onlyCurve:true},{key:'sprintSplit',label:'Split gate (optional, records a split time too)',opts:[0,5,10,20],f:v=>v?v+' yd':'None',def:0,custom:'yd'}]},
-  jump:{rows:[{key:'jumpType',label:'Jump',opts:['CMJ','Squat Jump','Drop Jump','Pogo Hops','Single Leg CMJ'],f:v=>v,def:'CMJ',customText:true},{key:'jumpDrop',label:'Box height for drop jumps',opts:[12,18,24,30],f:v=>v+' in',def:12,custom:'in',onlyDrop:true},{key:'jumpLoad',label:'Added load (weighted jumps)',opts:[0],f:v=>'None',def:0,custom:'lb'}]},
+  jump:{rows:[{key:'jumpType',label:'Jump',opts:['CMJ','Squat Jump','Drop Jump','Pogo Hops','Single Leg CMJ'],f:v=>v,def:'CMJ',customText:true},{key:'jumpDrop',label:'Box height for drop jumps',opts:[12,18,24,30],f:v=>v+' in',def:12,custom:'in',onlyDrop:true},{key:'jumpLoad',label:'Dumbbells, weight of ONE dumbbell (lb per hand)',opts:[0,5,10,15,20,25],f:v=>+v?v+'s':'None',def:0,custom:'lb'}]},
   bike:{rows:[{key:'bikeMode',label:'Measure by',opts:['cal','mi','sec'],f:v=>v==='cal'?'Calories':v==='mi'?'Distance (miles)':'Time (seconds)',def:'cal'},{key:'bikeVal',label:'Target',dyn:true,def:7}]},
   vbt:{rows:[{key:'vbtDev',label:'Sensor used',opts:['Vitruve','Data Plate','RepOne'],f:v=>v,def:'Vitruve'},{key:'vbtEx',label:'Lift',opts:['Trap Bar Jump','Squat Jump','Trap Bar Deadlift','Hang Clean','Bench Press'],f:v=>v,def:'Trap Bar Jump',customText:true},{key:'vbtLoad',label:'Bar load (optional, keeps comparisons fair)',opts:[0],f:v=>'None',def:0,custom:'lb'}]}};
 const BIKE_OPTS={cal:[5,7,10,15,20],mi:[0.5,1,1.5,2,2.5,3],sec:[6,10,15,20,30,60]};
@@ -821,9 +846,9 @@ function sprintStart(){const v=sv('sprintStart','std');return SPRINT_STARTS[v]?v
 function sprintSplitField(d,base,nm){const sp=+sv('sprintSplit',0);if(!sp||sp>=d)return[];
   return[{id:`${base}_split${sp}`,short:`${sp} yd split`,doc:{name:`${nm}: ${sp} yd Split`,unit:'s',better:'lower',cat:'speed',dec:2,order:10+d/100+0.00001,hockey:'Your first strides inside the full sprint.',what:`Split time at the ${sp} yard gate during the ${d} yard run.`}}]}
 function jumpSpec(){
-  const ty=String(sv('jumpType','CMJ')).trim()||'Jump',load=+sv('jumpLoad',0),drop=/drop/i.test(ty)?+sv('jumpDrop',12):0;
+  const ty=String(sv('jumpType','CMJ')).trim()||'Jump',dbh=+sv('jumpLoad',0)||0,load=dbh*2,drop=/drop/i.test(ty)?+sv('jumpDrop',12):0;
   const reactive=/drop|pogo|hop|rebound|repeat/i.test(ty);
-  const lab=ty+(drop?` (${drop} in box)`:'')+(load?` @ ${load} lb`:'');
+  const lab=ty+(drop?` (${drop} in box)`:'')+(load?` @ ${load} lb (${dbh}s per hand)`:'');
   const base='pm_'+slug(ty).replace(/-/g,'_')+(drop?'_d'+drop:'')+(load?'_'+load:'');
   const f=[{id:base+'_htin',short:'jump height',doc:{name:`${lab}: Jump Height`,unit:'in',better:'higher',cat:'power',dec:1,order:25,hockey:'Leg power. Explosiveness off the ice into every stride.',what:'Jump height from the Plyomat.'}}];
   if(reactive)f.push({id:base+'_gct',short:'contact time',doc:{name:`${lab}: Ground Contact`,unit:'ms',better:'lower',cat:'power',dec:0,order:25.1,hockey:'How fast you get off the ground. Quick feet in tight battles.',what:'Ground contact time from the Plyomat.'}},
