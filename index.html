@@ -311,6 +311,12 @@ body.tvmode .wrap{max-width:none;padding:0}
 .rl-row[hidden],.empty[hidden]{display:none}
 .rsearch{margin:6px 0 10px}.rsearch input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rq-add{margin-top:10px}
+.cmjc{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;flex-direction:column;gap:10px}
+.cmjc-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.cmjc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cmjc-g span{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.cmjc-g b{font-family:var(--display,inherit);font-size:34px;line-height:1.05;color:var(--ink);font-weight:600}.cmjc-g small{font-size:11px}
+.cmjc-fb{border-radius:10px;padding:8px 12px;font-size:15px}.cmjc-fb.ok{background:#E3F4EA;color:#14532D}.cmjc-fb.hi{background:#FEF3C7;color:#78350F}.cmjc-fb.lo{background:#FDE2DF;color:#7F1D1D}
+.cmjc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}.cmjc-hist{font-size:13px}.cmjc-msg{font-size:15px}
 .chooser-row.sp-row{display:flex;flex-wrap:wrap;gap:10px}.sp-wrap{position:relative;display:flex}.hbtn.chooser.sp,.hbtn.chooser.sp-save{min-height:64px;padding:8px 16px;width:auto}.hbtn.chooser.sp .ht{font-size:24px;white-space:nowrap;line-height:1.1;display:flex;flex-direction:column;align-items:center}.hbtn.chooser.sp .ht small{font-size:12px;opacity:.75;font-family:var(--body);letter-spacing:.02em}.hbtn.chooser.sp-save .ht{font-size:15px}
 .sp-x{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;line-height:1;cursor:pointer}
 .rl-head,.rl-row{display:grid;grid-template-columns:62px minmax(120px,1.3fr) minmax(90px,.8fr) 1.6fr;align-items:center;gap:10px}
@@ -630,7 +636,7 @@ function entryPanel(m,a){
   return `<div class="entry" id="entry">
    <div class="who"><div><div class="eyebrow">${esc(capTitle())} · ${esc(fmtDate(U.date))}</div><div class="name">${esc(fullName(a))}</div></div>
    <div class="stats"><span>Best ${esc(extraLabel(m).toLowerCase())}<br><b>${pb!=null?fmt(m,pb)+' '+esc(m.unit):'none yet'}</b></span><span>Last test<br><b>${last?fmt(m,last.v):'-'}</b> ${last?esc(fmtDate(last.d)):''}</span><span>Today<br><b>${td?fmt(m,td.v):'-'}</b></span>${avgwId()&&bestWpk(a.id)!=null?`<span>Best W/kg<br><b>${bestWpk(a.id).toFixed(2)}</b></span>`:''}</div></div>
-   ${m.sledPct?sledLine(a,m):''}
+   ${m.sledPct?sledLine(a,m):''}${cmjCard(m,a)}
    ${flash?`<div class="pb"><span class="chip good" style="font-size:14px;padding:6px 14px">NEW PERSONAL BEST</span></div>`:''}
    ${isDrop||(m.test==='hansen'&&m.every)?rtPanel(m):''}${m.test==='hansen'?`<div class="muted" style="font-size:12px">Big box: total set time from your stopwatch. Gate box: the reps that ran through the gates, spaces between (e.g. 1.84 1.86 1.88).</div>`:''}${dropStats}${EQ?`<div class="xrow eqx"><label class="f">${esc(extraLabel(m))} (${esc(m.unit)})`:''}<form class="bigin" id="valForm" autocomplete="off"><input id="valIn" type="text" inputmode="decimal" placeholder="${isDrop?'Sprint '+Math.min(reps.length+1,m.reps||10)+' time':esc(m.ph||extraLabel(m))}" aria-label="${esc(m.name)} in ${isDrop?'seconds':esc(m.unit)}"><span class="unit">${isDrop?'s':esc(m.unit)}</span></form>${EQ?'</label>':''}
    ${extras.length?`${EQ?'':'<div class="xrow">'}${extras.map(x=>`<label class="f">${esc(extraLabel(x))} (${esc(x.unit)})${exToday(x)?` <span class="chip">today ${esc(exToday(x))}</span>`:''}<input type="text" inputmode="decimal" id="x_${x.id}" form="valForm" class="xin" placeholder="${esc(x.unit)}"></label>`).join('')}</div>`:(EQ?'</div>':'')}
@@ -728,7 +734,7 @@ const SETUP={
   hansen:{rows:[{key:'hzDist',label:'Sprint distance',opts:[10,15,20],f:v=>v+' yd',def:10,custom:'yd'},{key:'hzEvery',label:'A new rep starts every',opts:[6,10,20,0],f:v=>+v?v+' s':'Self-paced',def:6,custom:'s'},{key:'hzReps',label:'Reps in the set',opts:[10,5],f:v=>v+' reps',def:10,custom:'reps'}]},
   rsa:{rows:[{key:'rsaDist',label:'Sprint distance',opts:[10],f:v=>v+' yd',def:10,custom:'yd'},{key:'rsaRest',label:'A new sprint starts every',opts:[20,30,45],f:v=>v+' s',def:30,custom:'s'}]},
   sprint:{rows:[{key:'sprintStart',label:'Start',opts:['std','hk','lat','xo','fly','curve'],f:v=>SPRINT_STARTS[v].name,def:'std'},{key:'sprintDist',label:'Timed distance',opts:[5,10,20,30,40],f:v=>v+' yd',def:10,custom:'yd'},{key:'sprintLead',label:'Run-in before the first gate',opts:[3,5,10,15,20],f:v=>v+' yd',def:10,custom:'yd',onlyCurve:true},{key:'sprintSplit',label:'Split gate (optional, records a split time too)',opts:[0,5,10,20],f:v=>v?v+' yd':'None',def:0,custom:'yd'}]},
-  jump:{rows:[{key:'jumpType',label:'Jump',opts:['CMJ','Squat Jump','Drop Jump','Pogo Hops','Single Leg CMJ'],f:v=>v,def:'CMJ',customText:true},{key:'jumpDrop',label:'Box height for drop jumps',opts:[12,18,24,30],f:v=>v+' in',def:12,custom:'in',onlyDrop:true},{key:'jumpLoad',label:'Dumbbells, weight of ONE dumbbell (lb per hand)',opts:[0,5,10,15,20,25],f:v=>+v?v+'s':'None',def:0,custom:'lb'}]},
+  jump:{rows:[{key:'jumpType',label:'Jump',opts:['CMJ','Squat Jump','Drop Jump','Pogo Hops','Single Leg CMJ'],f:v=>v,def:'CMJ',customText:true},{key:'jumpDrop',label:'Box height for drop jumps',opts:[12,18,24,30],f:v=>v+' in',def:12,custom:'in',onlyDrop:true},{key:'jumpLoad',label:'Dumbbells, weight of ONE dumbbell (lb per hand)',opts:['auto',0,5,10,15,20,25],f:v=>v==='auto'?'Auto 75%':+v?v+'s':'None',def:0,custom:'lb'}]},
   bike:{rows:[{key:'bikeMode',label:'Measure by',opts:['cal','mi','sec'],f:v=>v==='cal'?'Calories':v==='mi'?'Distance (miles)':'Time (seconds)',def:'cal'},{key:'bikeVal',label:'Target',dyn:true,def:7}]},
   vbt:{rows:[{key:'vbtDev',label:'Sensor used',opts:['Vitruve','Data Plate','RepOne'],f:v=>v,def:'Vitruve'},{key:'vbtEx',label:'Lift',opts:['Trap Bar Jump','Squat Jump','Trap Bar Deadlift','Hang Clean','Bench Press'],f:v=>v,def:'Trap Bar Jump',customText:true},{key:'vbtLoad',label:'Bar load (optional, keeps comparisons fair)',opts:[0],f:v=>'None',def:0,custom:'lb'}]}};
 const BIKE_OPTS={cal:[5,7,10,15,20],mi:[0.5,1,1.5,2,2.5,3],sec:[6,10,15,20,30,60]};
@@ -763,7 +769,7 @@ function setupRows(kind){const rows=SETUP[kind].rows.map(r=>Object.assign({},r))
   if(kind==='bike'){const mode=bikeMode();rows[0].def='cal';rows[1].opts=BIKE_OPTS[mode];rows[1].f=v=>mode==='cal'?v+' cal':mode==='mi'?v+' mi':v+' s';rows[1].custom=mode;rows[1].def=BIKE_DEF[mode]}
   if(kind==='sled'){const t=sledType();return rows.map(r=>r.key==='sledW'?Object.assign(r,{key:'sledW_'+t}):r)}
   if(kind==='sprint'){const st=sprintStart();return rows.filter(r=>(!r.onlyCurve||st==='curve'||st==='fly')&&!(st==='lat'&&r.key==='sprintSplit'))}
-  if(kind==='jump'){const ty=String(sv('jumpType','CMJ'));return rows.filter(r=>!r.onlyDrop||/drop/i.test(ty))}
+  if(kind==='jump'){const ty=String(sv('jumpType','CMJ'));return rows.filter(r=>!r.onlyDrop||/drop/i.test(ty)).map(r=>r.key==='jumpLoad'&&ty!=='CMJ'?Object.assign({},r,{opts:r.opts.filter(v=>v!=='auto')}):r)}
   return rows}
 const SP_BUILTIN=[{st:'fly',d:10,l:3},{st:'fly',d:10,l:5},{st:'fly',d:10,l:10},{st:'std',d:10},{st:'std',d:20},{st:'hk',d:10}];
 function spList(){const c=(S.config.sprintPresets&&S.config.sprintPresets.list)||[];const k=x=>[x.st,x.d,x.l||0,x.sp||0].join('|');const seen=new Set();return SP_BUILTIN.map(x=>Object.assign({b:1},x)).concat(c).filter(x=>{const id=k(x);if(seen.has(id))return false;seen.add(id);return true})}
@@ -860,7 +866,46 @@ function justNow(m,roster){const J=pending.justSaved;if(!J||J.mid!==m.id||Date.n
 function sprintStart(){const v=sv('sprintStart','std');return SPRINT_STARTS[v]?v:'std'}
 function sprintSplitField(d,base,nm){const sp=+sv('sprintSplit',0);if(!sp||sp>=d)return[];
   return[{id:`${base}_split${sp}`,short:`${sp} yd split`,doc:{name:`${nm}: ${sp} yd Split`,unit:'s',better:'lower',cat:'speed',dec:2,order:10+d/100+0.00001,hockey:'Your first strides inside the full sprint.',what:`Split time at the ${sp} yard gate during the ${d} yard run.`}}]}
+/* ---------- CMJ 75% LOADED JUMPS ----------
+   Target: a dumbbell load that drops each athlete's jump to about 75% of their no-weight CMJ (zone 70 to 80%).
+   Base = today's no-weight CMJ, else best of the last 60 days (Plyomat, then force plate).
+   Each athlete's jumps teach the app how much their jump drops per lb (straight line through 100% at 0 lb):
+   today's loaded jumps first, else the last 90 days, else a first guess of 20% of body weight. */
+const CMJ0='pm_cmj_htin',CMJ_PCT=0.75;
+function cmjAuto(){return String(sv('jumpType','CMJ'))==='CMJ'&&sv('jumpLoad',0)==='auto'}
+function dAdd(d,n){const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function cmjBase(aid,d){const lo=dAdd(d,-60);const pm=series(aid,CMJ0);const t=pm.find(p=>p.d===d);if(t)return{v:t.v,src:'no-weight CMJ today'};
+  const pr=pm.filter(p=>p.d<d&&p.d>=lo);if(pr.length)return{v:Math.max(...pr.map(p=>p.v)),src:'best no-weight CMJ, last 60 days'};
+  const hk=series(aid,'cmj_height').filter(p=>p.d<=d&&p.d>=lo);if(hk.length){const v=Math.max(...hk.map(p=>p.v));const cm=!S.metrics.cmj_height||S.metrics.cmj_height.unit!=='in';return{v:cm?v/2.54:v,src:'force plate CMJ, last 60 days'}}return null}
+function cmjLoadIds(){return Object.keys(S.metrics).map(id=>{const r=/^pm_cmj_(\d+)_htin$/.exec(id);return r?{id,L:+r[1]}:null}).filter(Boolean)}
+function cmjPts(aid,from,to){const out=[];cmjLoadIds().forEach(({id,L})=>series(aid,id).forEach(p=>{if(p.d<from||p.d>to)return;const b=cmjBase(aid,p.d);if(b&&b.v>0)out.push({L,d:p.d,pct:p.v/b.v})}));return out}
+function fitK(pts){let a=0,c=0;pts.forEach(p=>{a+=p.L*(1-p.pct);c+=p.L*p.L});return c>0&&a>0?a/c:null}
+function cmjPlan(aid,d){const b=cmjBase(aid,d);if(!b)return null;const all=cmjPts(aid,dAdd(d,-90),d),td=all.filter(p=>p.d===d);let k=fitK(td),how='from today\'s jumps';
+  if(!k){k=fitK(all);how='from past loaded jumps'}let tot;
+  if(k)tot=(1-CMJ_PCT)/k;else{const bw=bwOn(aid,d);tot=bw?bw*0.2:20;how=bw?'first guess, 20% of body weight':'first guess'}
+  const ph=Math.min(100,Math.max(5,Math.round(tot/2/5)*5));return{base:b,target:b.v*CMJ_PCT,lo:b.v*0.7,hi:b.v*0.8,ph,tot:ph*2,how}}
+function cmjHist(aid){const by={};cmjPts(aid,'0000',U.date).forEach(p=>(by[p.d]=by[p.d]||[]).push(p));
+  return Object.keys(by).sort().slice(-5).map(d=>{const k=fitK(by[d]);return k?{d,tot:Math.round((1-CMJ_PCT)/k)}:null}).filter(Boolean)}
+async function cmjUse(ph){U.jumpType='CMJ';const keep=U.jumpLoad;U.jumpLoad=ph;const spec=jumpSpec();U.jumpLoad=keep;
+  for(const f of spec.fields){if(!S.metrics[f.id]){const doc=Object.assign({src:'coach',test:'jump'},f.doc);S.metrics[f.id]=Object.assign({id:f.id},doc);try{await dset('metrics/'+f.id,doc)}catch(er){writeErr(er)}}}
+  U.fields=spec.fields.map(f=>f.id);U.metricId=U.fields[0]}
+async function cmjAutoPick(){if(!U.cmjRun||!U.athleteId)return;const P=cmjPlan(U.athleteId,U.date);
+  if(!P){U.fields=[CMJ0];U.metricId=CMJ0;return}
+  await cmjUse(P.ph)}
+function cmjCard(m,a){if(!(m.id===CMJ0||/^pm_cmj_\d+_htin$/.test(m.id)))return'';const P=cmjPlan(a.id,U.date);
+  if(!P)return `<div class="cmjc"><div class="cmjc-h">75% loaded jump</div><div class="cmjc-msg">Do 2 or 3 CMJs with no weight first. That sets ${esc(a.first||'their')}'s target for today.</div></div>`;
+  const r=/^pm_cmj_(\d+)_htin$/.exec(m.id),curL=r?+r[1]:0;const td=series(a.id,m.id).find(p=>p.d===U.date);
+  let fb='';if(curL&&td){const pc=td.v/P.base.v*100;const z=pc>80?['hi','Too light. Go heavier next jump.']:pc<70?['lo','Too heavy. Go lighter next jump.']:['ok','In the zone.'];fb=`<div class="cmjc-fb ${z[0]}"><b>${td.v.toFixed(1)} in = ${pc.toFixed(0)}%</b> of ${P.base.v.toFixed(1)} in. ${z[1]}</div>`}
+  const opts=[P.ph-5,P.ph,P.ph+5].filter(x=>x>=5);if(curL&&!opts.includes(curL/2))opts.push(curL/2);opts.sort((x,y)=>x-y);
+  const H=cmjHist(a.id);
+  return `<div class="cmjc"><div class="cmjc-h">75% loaded jump</div><div class="cmjc-g">
+   <span>No-weight CMJ<b>${P.base.v.toFixed(1)} in</b><small>${esc(P.base.src)}</small></span>
+   <span>Target<b>${P.target.toFixed(1)} in</b><small>zone ${P.lo.toFixed(1)} to ${P.hi.toFixed(1)} in</small></span>
+   <span>Use<b>${P.ph}s</b><small>${P.tot} lb total · ${esc(P.how)}</small></span></div>${fb}
+   <div class="cmjc-row"><span class="muted">Dumbbells per hand:</span>${opts.map(x=>`<button type="button" class="btn sm ${x*2===curL?'':'ghost'}" data-act="cmj-load" data-v="${x}" aria-pressed="${x*2===curL}">${x}s</button>`).join('')}${curL?`<button type="button" class="btn sm ghost" data-act="cmj-load" data-v="0">No weight</button>`:''}</div>
+   ${H.length?`<div class="cmjc-hist"><span class="muted">Load for 75%, by session:</span> ${H.map(x=>`<span><b>${x.tot} lb</b> ${esc(fmtDate(x.d))}</span>`).join(' → ')}</div>`:''}</div>`}
 function jumpSpec(){
+  if(cmjAuto())return{label:'CMJ @ 75%, load set per athlete',fields:[{id:CMJ0,short:'jump height (load picked for each athlete)',doc:{name:'CMJ: Jump Height',unit:'in',better:'higher',cat:'power',dec:1,order:25,hockey:'Leg power. Explosiveness off the ice into every stride.',what:'Jump height from the Plyomat.'}}]};
   const ty=String(sv('jumpType','CMJ')).trim()||'Jump',dbh=+sv('jumpLoad',0)||0,load=dbh*2,drop=/drop/i.test(ty)?+sv('jumpDrop',12):0;
   const reactive=/drop|pogo|hop|rebound|repeat/i.test(ty);
   const lab=ty+(drop?` (${drop} in box)`:'')+(load?` @ ${load} lb (${dbh}s per hand)`:'');
@@ -1254,7 +1299,7 @@ const app=document.getElementById('app');
 app.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;const act=b.dataset.act,id=b.dataset.id;
   if(act==='go-back'){if(U.tab==='capture'&&U.athleteId)await saveEntry(true);pending.del=null;if(U.tab!=='capture'){U.tab='home'}else if(U.athleteId){U.athleteId=''}else if(U.teamId){U.teamId='';const ts=teamsOf(U.orgId);if(ts.length===1){U.orgId='';if(U.bucket==='empwr')U.bucket=null}}else if(U.orgId){U.orgId='';if(U.bucket==='empwr')U.bucket=null}else if(U.bucket){U.bucket=null}else if(U.metricId){U.metricId='';U.fields=[];U.setup=U.lastSetup||null}else if(U.setup){U.setup=(U.setup==='hansen'||U.setup==='rsa')?'tenx':HQ_KINDS.includes(U.setup)?'hq':null}else{U.tab='home'}window.scrollTo(0,0)}
-  else if(act==='go-restart'){rtHalt();U.bucket=null;U.metricId='';U.fields=[];U.orgId='';U.teamId='';U.athleteId='';U.setup=null;window.scrollTo(0,0)}
+  else if(act==='go-restart'){rtHalt();U.cmjRun=false;U.bucket=null;U.metricId='';U.fields=[];U.orgId='';U.teamId='';U.athleteId='';U.setup=null;window.scrollTo(0,0)}
   else if(act==='go-home'){rtHalt();U.tab='home';U.athleteId='';pending.del=null;window.scrollTo(0,0)}
   else if(act==='go-tab'){U.tab=id;if(id==='capture'){U.bucket=null;U.metricId='';U.orgId='';U.teamId='';U.athleteId='';U.setup=null;U.fields=[]}window.scrollTo(0,0)}
   else if(act==='go-metric'){U.metricId='';U.athleteId='';U.setup=null;U.fields=[]}
@@ -1269,16 +1314,17 @@ app.addEventListener('click',async e=>{
     if(act==='sp-save'){c.push(spCur())}else{const x=spList()[+b.dataset.i];const j=c.findIndex(y=>spSame(y,x));if(j>=0)c.splice(j,1)}
     S.config.sprintPresets={id:'sprintPresets',list:c};render();try{await dset('config/sprintPresets',{list:c,updatedAt:Date.now()});toast(act==='sp-save'?'Preset saved':'Preset removed')}catch(er){writeErr(er)}return}
   else if(act==='setup-back'){U.setup=null}
-  else if(act==='setup-go'){await startTest(U.setup)}
+  else if(act==='setup-go'){const k=U.setup;U.cmjRun=k==='jump'&&cmjAuto();await startTest(k)}
+  else if(act==='cmj-load'){await saveEntry(true);const v=+b.dataset.v;if(v)await cmjUse(v);else{U.fields=[CMJ0];U.metricId=CMJ0;if(!S.metrics[CMJ0])await cmjUse(0)}}
   else if(act==='go-org'){U.orgId='';U.teamId='';U.athleteId=''}
   else if(act==='go-team'){U.teamId='';U.athleteId='';U.rq=''}
   else if(act==='pick-metric'){U.metricId=id;U.fields=[id];U.athleteId=''}
   else if(act==='pick-bucket'){U.bucket=id;U.teamId='';U.athleteId='';if(id==='empwr'){const eo=list('orgs').find(isEmpwr);U.orgId=eo?eo.id:'';const ts=eo?teamsOf(eo.id):[];if(ts.length===1)U.teamId=ts[0].id}else U.orgId=''}
   else if(act==='pick-org'){U.orgId=id;U.teamId='';U.athleteId='';const ts=teamsOf(id);if(ts.length===1)U.teamId=ts[0].id}
   else if(act==='pick-team'){U.teamId=id;U.athleteId='';U.rq=''}
-  else if(act==='pick-athlete'){if(U.athleteId&&U.athleteId!==id)await saveEntry(true);U.athleteId=U.athleteId===id?'':id;U.rq='';pending.pbFlash=null}
+  else if(act==='pick-athlete'){if(U.athleteId&&U.athleteId!==id)await saveEntry(true);U.athleteId=U.athleteId===id?'':id;U.rq='';pending.pbFlash=null;await cmjAutoPick()}
   else if(act==='close-athlete'){await saveEntry(true);U.athleteId=''}
-  else if(act==='next-athlete'){await saveEntry(true);document.querySelectorAll('#valIn,.xin').forEach(el=>el.value='');const r=rosterOf(U.teamId);const i=r.findIndex(x=>x.id===U.athleteId);U.athleteId=r.length?r[(i+1)%r.length].id:'';pending.pbFlash=null}
+  else if(act==='next-athlete'){await saveEntry(true);document.querySelectorAll('#valIn,.xin').forEach(el=>el.value='');const r=rosterOf(U.teamId);const i=r.findIndex(x=>x.id===U.athleteId);U.athleteId=r.length?r[(i+1)%r.length].id:'';pending.pbFlash=null;await cmjAutoPick()}
   else if(act==='del-rep'){const m=S.metrics[U.metricId];try{await removeTrial(U.athleteId,m.id,U.date,+b.dataset.i)}catch(er){writeErr(er)}}
   else if(act==='tv-start'){U.tab='tvlive';try{const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){}window.scrollTo(0,0)}
   else if(act==='tv-exit'){U.tab='tv';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
