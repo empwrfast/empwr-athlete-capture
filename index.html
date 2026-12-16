@@ -890,18 +890,18 @@ async function cmjUse(ph){U.jumpType='CMJ';const keep=U.jumpLoad;U.jumpLoad=ph;c
   for(const f of spec.fields){if(!S.metrics[f.id]){const doc=Object.assign({src:'coach',test:'jump'},f.doc);S.metrics[f.id]=Object.assign({id:f.id},doc);try{await dset('metrics/'+f.id,doc)}catch(er){writeErr(er)}}}
   U.fields=spec.fields.map(f=>f.id);U.metricId=U.fields[0]}
 async function cmjAutoPick(){if(!U.cmjRun||!U.athleteId)return;const P=cmjPlan(U.athleteId,U.date);
-  if(!P){U.fields=[CMJ0];U.metricId=CMJ0;return}
+  if(!P||!series(U.athleteId,CMJ0).some(p=>p.d===U.date)){if(!S.metrics[CMJ0])await cmjUse(0);U.fields=[CMJ0];U.metricId=CMJ0;return}
   await cmjUse(P.ph)}
 function cmjCard(m,a){if(!(m.id===CMJ0||/^pm_cmj_\d+_htin$/.test(m.id)))return'';const P=cmjPlan(a.id,U.date);
   if(!P)return `<div class="cmjc"><div class="cmjc-h">75% loaded jump</div><div class="cmjc-msg">Do 2 or 3 CMJs with no weight first. That sets ${esc(a.first||'their')}'s target for today.</div></div>`;
-  const r=/^pm_cmj_(\d+)_htin$/.exec(m.id),curL=r?+r[1]:0;const td=series(a.id,m.id).find(p=>p.d===U.date);
+  const r=/^pm_cmj_(\d+)_htin$/.exec(m.id),curL=r?+r[1]:0;const td=series(a.id,m.id).find(p=>p.d===U.date);const set1=series(a.id,CMJ0).some(p=>p.d===U.date);
   let fb='';if(curL&&td){const pc=td.v/P.base.v*100;const z=pc>80?['hi','Too light. Go heavier next jump.']:pc<70?['lo','Too heavy. Go lighter next jump.']:['ok','In the zone.'];fb=`<div class="cmjc-fb ${z[0]}"><b>${td.v.toFixed(1)} in = ${pc.toFixed(0)}%</b> of ${P.base.v.toFixed(1)} in. ${z[1]}</div>`}
   const opts=[P.ph-5,P.ph,P.ph+5].filter(x=>x>=5);if(curL&&!opts.includes(curL/2))opts.push(curL/2);opts.sort((x,y)=>x-y);
   const H=cmjHist(a.id);
   return `<div class="cmjc"><div class="cmjc-h">75% loaded jump</div><div class="cmjc-g">
    <span>No-weight CMJ<b>${P.base.v.toFixed(1)} in</b><small>${esc(P.base.src)}</small></span>
    <span>Target<b>${P.target.toFixed(1)} in</b><small>zone ${P.lo.toFixed(1)} to ${P.hi.toFixed(1)} in</small></span>
-   <span>Use<b>${P.ph}s</b><small>${P.tot} lb total · ${esc(P.how)}</small></span></div>${fb}
+   <span>${curL?'Use':'Set 2: use'}<b>${P.ph}s</b><small>${P.tot} lb total · ${esc(P.how)}</small></span></div>${!curL?`<div class="cmjc-fb ok">${set1?`Set 1 done. Tap <b>${P.ph}s</b> below for set 2, or Next athlete and come back after the round.`:'<b>Set 1: 1 to 3 jumps, no weight.</b> Their best sets today\'s target and load.'}</div>`:''}${fb}
    <div class="cmjc-row"><span class="muted">Dumbbells per hand:</span>${opts.map(x=>`<button type="button" class="btn sm ${x*2===curL?'':'ghost'}" data-act="cmj-load" data-v="${x}" aria-pressed="${x*2===curL}">${x}s</button>`).join('')}${curL?`<button type="button" class="btn sm ghost" data-act="cmj-load" data-v="0">No weight</button>`:''}</div>
    ${H.length?`<div class="cmjc-hist"><span class="muted">Load for 75%, by session:</span> ${H.map(x=>`<span><b>${x.tot} lb</b> ${esc(fmtDate(x.d))}</span>`).join(' → ')}</div>`:''}</div>`}
 function jumpSpec(){
