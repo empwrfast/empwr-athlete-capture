@@ -199,6 +199,10 @@ nav.tabs{display:none!important}
 .navbar .btn.ghost{border-color:var(--ink)}
 .capsum{font-size:15px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .capsum b{font-family:var(--display);font-size:24px;letter-spacing:.04em;color:var(--ink);font-weight:400}
+.testpick{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding-block:16px 8px}
+.testpick .hbtn,.testpick .hbtn.primary,.testpick .hbtn.wide,.testpick .hbtn.sm{grid-column:auto;min-height:0;padding:14px 18px;justify-content:center;gap:4px;border-radius:14px}
+.testpick .hbtn .ht,.testpick .hbtn.primary .ht{font-size:28px;line-height:1.05}.testpick .hbtn .hs{font-size:12px;line-height:1.35}
+.testpick .devic{height:1.15em;max-width:2.4em}
 .eq .hbtn.pick{min-height:96px}.eq .hbtn.pick .ht{font-size:36px}
 
 .setup-go{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding-block:6px;background:var(--bg)}
@@ -311,6 +315,10 @@ body.tvmode .wrap{max-width:none;padding:0}
 .rl-row[hidden],.empty[hidden]{display:none}
 .rsearch{margin:6px 0 10px}.rsearch input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rq-add{margin-top:10px}
+.rccat{margin:22px 0 30px}.rccat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:10px}.rccat-h h2{margin:0;font-size:34px}.rccat-sub{font-size:13px;color:var(--muted)}
+.rccat-pct{font-family:var(--display);font-size:38px;line-height:1;text-align:right}.rccat-pct.up{color:var(--good)}.rccat-pct small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
+.rctags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.rctag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:none}
+.rctag.awesome{background:#DCEFE4;color:#14532D}.rctag.improving{background:#E3ECFB;color:#1E3A8A}.rctag.next{background:#FDE7E4;color:#9F2A1F}
 @media (max-width:999.98px){.capwrap,.capleft,.capright{display:contents}.jn-side{display:none}}
 @media (min-width:1000px){.wrap:has(.capwrap.has-entry){max-width:1480px}.capwrap.has-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);gap:20px;align-items:start}
  .capwrap.has-entry .jn-top{display:none}.capright{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px}.capright .jn-side .section{margin:0;padding:0}.capright .justnow{grid-template-columns:1fr;padding:12px 16px}.capright .justnow .jn-val{font-size:clamp(56px,6vw,96px)}.capright .entry{position:static;margin:0;border:2px solid var(--ink);border-radius:16px;box-shadow:none;max-height:calc(100vh - 20px);overflow:auto}}
@@ -585,14 +593,14 @@ function homeBar(){return `<div class="navbar"><button type="button" class="btn 
 
 /* ---------- CAPTURE ---------- */
 function crumb(k,label,val,act){return `<button class="crumb ${val?'set':''}" data-act="${act}"><span class="k">${k}</span>${esc(val||label)}</button>`}
-const TESTS={sprint:{name:'Sprint',sub:'Standing, half kneeling, lateral, crossover, flying or curvilinear fly',cls:'primary'},bike:{name:'Bike',sub:'Calories, distance or time, plus watts',cls:'wide'},vbt:{name:'VBT',sub:'Vitruve, Data Plate or RepOne: bar speed and power on your lifts',cls:'',media:true},rot:{name:'Rotational Power',sub:'Ancore Pro: chops, lifts, presses and rows. Left and right power',cls:''},jump:{name:'Jumps on Plyomat',sub:'Height, contact time, RSI from the Plyomat',cls:'',media:true},sled:{name:'Sled Sprint',sub:'Resisted sprint. Suggested sled load from each athlete\'s body weight',cls:''},tenx:{name:'10x10',sub:'Hansen 10x10 or 10x10 Repeat Sprint',cls:'wide'},hq:{name:'Hockey Québec Tests',sub:'M15 and M18 AAA battery: 30-15 IFT, broad jump, med ball, 5-10-5, chin-ups, height and weight',cls:''},ift:{name:'30-15 IFT',sub:'',hidden:true},hq_bj:{name:'Broad Jump',sub:'',hidden:true},hq_mb:{name:'Seated Med Ball Throw',sub:'',hidden:true},hq_agil:{name:'5-10-5 Pro Agility',sub:'',hidden:true},hq_chin:{name:'Chin-Ups',sub:'',hidden:true},hq_hw:{name:'Height and Weight',sub:'',hidden:true},hansen:{name:'Hansen 10x10',sub:'',hidden:true},rsa:{name:'10x10 Repeat Sprint',sub:'',hidden:true}};
+const TESTS={sprint:{name:'Sprint',sub:'Standing, half kneeling, lateral, crossover, flying or curvilinear fly',cls:'primary'},bike:{name:'Bike',sub:'Calories, distance or time, plus watts',cls:'wide'},vbt:{name:'VBT',sub:'Vitruve, Data Plate or RepOne: bar speed and power on your lifts',cls:'',media:true},rot:{name:'Rotational Power',sub:'Ancore Pro: chops, lifts, presses and rows. Left and right power',cls:''},jump:{name:'Jumps on Plyomat',sub:'Height, contact time, RSI from the Plyomat',cls:'',media:true},sled:{name:'Sled Sprint',sub:'Resisted sprint. Suggested sled load from each athlete\'s body weight',cls:''},cod:{name:'Change Of Direction',sub:'5-10-5, 505 turns, COD deficit and reactive agility',cls:''},tenx:{name:'10x10',sub:'Hansen 10x10 or 10x10 Repeat Sprint',cls:'wide'},hq:{name:'Hockey Québec Tests',sub:'M15 and M18 AAA battery: 30-15 IFT, broad jump, med ball, 5-10-5, chin-ups, height and weight',cls:''},ift:{name:'30-15 IFT',sub:'',hidden:true},hq_bj:{name:'Broad Jump',sub:'',hidden:true},hq_mb:{name:'Seated Med Ball Throw',sub:'',hidden:true},hq_agil:{name:'5-10-5 Pro Agility',sub:'',hidden:true},hq_chin:{name:'Chin-Ups',sub:'',hidden:true},hq_hw:{name:'Height and Weight',sub:'',hidden:true},hansen:{name:'Hansen 10x10',sub:'',hidden:true},cod5105:{name:'5-10-5 Pro Agility',sub:'',hidden:true},cod505:{name:'505 Test',sub:'',hidden:true},codreact:{name:'Reactive Agility',sub:'',hidden:true},rsa:{name:'10x10 Repeat Sprint',sub:'',hidden:true}};
 function capTitle(){const m=S.metrics[U.metricId];if(!m)return '';return (m.name||'').replace(/: (Time|Calories|Mean Velocity|Jump Height|Left Peak Power|Set Time|Final Speed|Left Start|Left)$/,'')}
 function vCapture(){
   const m=S.metrics[U.metricId],o=S.orgs[U.orgId],t=S.teams[U.teamId],a=S.athletes[U.athleteId];
   let h=m?`<div class="section"><div class="capsum"><b>${esc(capTitle())}</b><span>${esc(fmtDate(U.date))}</span>${o?`<span>${esc(o.name)}</span>`:''}${t?`<span>${esc(t.name)}</span>`:''}</div></div>`
     :`<div class="section"><div class="row" style="justify-content:space-between"><h2>${U.setup?TESTS[U.setup].name:'Pick a test'}</h2><label class="f">Session date<input type="date" id="capDate" value="${esc(U.date)}"></label></div></div>`;
   if(!m&&U.setup)return h+setupView(U.setup);
-  if(!m)return h+`<div class="section home eq">${Object.keys(TESTS).filter(k=>!TESTS[k].hidden).map(k=>testBtn(k)).join('')}</div>`;
+  if(!m)return h+`<div class="section home eq testpick">${Object.keys(TESTS).filter(k=>!TESTS[k].hidden).map(k=>testBtn(k)).join('')}</div>`;
   if(!U.bucket&&!o)return h+`<div class="section capstep"><h2>Who are you testing?</h2><div class="home eq" style="padding-block:4px 0"><button type="button" class="hbtn pick primary" data-act="pick-bucket" data-id="empwr"><span class="ht">EMPWR Athletes</span><span class="hs">Our own athletes and training groups</span></button><button type="button" class="hbtn pick wide" data-act="pick-bucket" data-id="orgs"><span class="ht">Organizations</span><span class="hs">Teams we train, like the Warriors</span></button></div></div>`;
   if(!o){const orgs=list('orgs').filter(x=>!isEmpwr(x)).sort(byName);
     return h+`<div class="section capstep"><h2>Organization</h2><div class="home eq" style="padding-block:4px 0">`+orgs.map(x=>`<button type="button" class="hbtn pick" data-act="pick-org" data-id="${x.id}"><span class="ht">${esc(x.name)}</span><span class="hs">${teamsOf(x.id).length} team${teamsOf(x.id).length===1?'':'s'}</span></button>`).join('')+`</div>${orgs.length?'':'<div class="empty">No organizations yet. Add one in Roster.</div>'}</div>`}
@@ -649,7 +657,7 @@ async function attSet(tid,d,ids,on){const k=attId(tid,d);const doc=S.config[k]||
 function capView(m,tid){const roster=rosterOf(tid);const here=hereSet(tid,U.date);
   const cmjIds=U.cmjRun?[CMJ0].concat(cmjLoadIds().map(x=>x.id)):null;
   const todayOf=x=>{if(cmjIds){for(const id of cmjIds){const e=series(x.id,id).find(p=>p.d===U.date);if(e&&id===m.id)return e}for(const id of cmjIds){const e=series(x.id,id).find(p=>p.d===U.date);if(e)return Object.assign({},e)}return null}
-    const e=series(x.id,m.id).find(p=>p.d===U.date);return e||null};
+    for(const id of (U.fields&&U.fields.length?U.fields:[m.id])){const e=series(x.id,id).find(p=>p.d===U.date);if(e)return e}return null};
   const mode=U.rview||'all';
   let list=mode==='here'?roster.filter(x=>here.has(x.id)||x.id===U.athleteId):roster;
   const i=list.findIndex(x=>x.id===U.athleteId);const ord=i>=0?list.slice(i+1).concat(list.slice(0,i)):list;
@@ -695,7 +703,7 @@ function entryPanel(m,a){
   return `<div class="entry" id="entry">
    <div class="who"><div><div class="eyebrow">${esc(capTitle())} · ${esc(fmtDate(U.date))}</div><div class="name">${a.number?`<span style="color:var(--accent)">#${esc(a.number)}</span> `:''}${esc(fullName(a))}</div></div>
    <div class="stats"><span>Best ${esc(extraLabel(m).toLowerCase())}<br><b>${pb!=null?fmt(m,pb)+' '+esc(m.unit):'none yet'}</b></span><span>Last test<br><b>${last?fmt(m,last.v):'-'}</b> ${last?esc(fmtDate(last.d)):''}</span><span>Today<br><b>${td?fmt(m,td.v):'-'}</b></span>${avgwId()&&bestWpk(a.id)!=null?`<span>Best W/kg<br><b>${bestWpk(a.id).toFixed(2)}</b></span>`:''}</div></div>
-   ${m.sledPct?sledLine(a,m):''}${cmjCard(m,a)}
+   ${m.sledPct?sledLine(a,m):''}${cmjCard(m,a)}${codCard(m,a)}
    ${flash?`<div class="pb"><span class="chip good" style="font-size:14px;padding:6px 14px">NEW PERSONAL BEST</span></div>`:''}
    ${isDrop||(m.test==='hansen'&&m.every)?rtPanel(m):''}${m.test==='hansen'?`<div class="muted" style="font-size:12px">Big box: total set time from your stopwatch. Gate box: the reps that ran through the gates, spaces between (e.g. 1.84 1.86 1.88).</div>`:''}${dropStats}${EQ?`<div class="xrow eqx"><label class="f">${esc(extraLabel(m))} (${esc(m.unit)})`:''}<form class="bigin" id="valForm" autocomplete="off"><input id="valIn" type="text" inputmode="decimal" placeholder="${isDrop?'Sprint '+Math.min(reps.length+1,m.reps||10)+' time':esc(m.ph||extraLabel(m))}" aria-label="${esc(m.name)} in ${isDrop?'seconds':esc(m.unit)}"><span class="unit">${isDrop?'s':esc(m.unit)}</span></form>${EQ?'</label>':''}
    ${extras.length?`${EQ?'':'<div class="xrow">'}${extras.map(x=>`<label class="f">${esc(extraLabel(x))} (${esc(x.unit)})${exToday(x)?` <span class="chip">today ${esc(exToday(x))}</span>`:''}<input type="text" inputmode="decimal" id="x_${x.id}" form="valForm" class="xin" placeholder="${esc(x.unit)}"></label>`).join('')}</div>`:(EQ?'</div>':'')}
@@ -710,7 +718,7 @@ function entryPanel(m,a){
    Photos and logos are uploaded from this screen (Add photo / Add logo) and kept in the media collection. */
 function mediaUrl(id){return id&&/^[0-9a-f]{32}$/.test(id)?'/_blob/'+id:''}
 const VBT_DEV=[['dp','GymAware x Ancore Data Plate','dataplate-cut.png'],['vit','Vitruve','vitruve-cut.png'],['r1','RepOne Tether','repone-cut.png']];
-const DEV_ROWS={vbt:VBT_DEV,rot:[['dp','GymAware x Ancore Data Plate','dataplate-cut.png']],sled:[['drag','EMPWR Drag Sled',''],['sklz','SKLZ Sled','']],bike:[['echo','Echo Bike','']],jump:[['logo','Plyomat','plyomat-logo.jpg'],['photo','Athlete jumping on the Plyomat','plyomat-photo.jpg']]};
+const DEV_ROWS={vbt:VBT_DEV,rot:[['dp','GymAware x Ancore Data Plate','dataplate-cut.png']],sled:[['drag','EMPWR Drag Sled',''],['sklz','SKLZ Sled','']],bike:[['echo','Echo Bike','']],jump:[['logo','Plyomat','plyomat-logo.jpg']]};
 function vbtBtn(T,k){k=k||'vbt';const md=S.media[k]||{},L=DEV_ROWS[k];
   const pics=L.map(([f,n,def])=>{const ph=mediaUrl(md[f])||def;return ph?`<img class="devic" src="${ph}" alt="${esc(n)}" title="${esc(n)}">`:''}).join('');
   return `<button type="button" class="hbtn ${T.cls}" data-act="setup" data-id="${k}"><span class="ht" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">${T.name}${pics?`<span class="devics">${pics}</span>`:''}</span><span class="hs">${T.sub}</span></button>`}
@@ -781,6 +789,52 @@ function gateDiagram(kind){
     +arrow(xb-14,y2,xa+14,y2,ink)+`<text x="${(xa+xb)/2}" y="${y1-16}" text-anchor="middle" font-size="18" font-weight="700" fill="${ink}">${d} yd</text>`
     +`<text x="${(xa+xb)/2}" y="${y2+30}" text-anchor="middle" font-size="12" fill="${ink}">Sprint back (stopwatch only)</text><text x="${(xa+xb)/2}" y="${y1+30}" text-anchor="middle" font-size="12" fill="${red}">Gate reps: 1, 3, 5, 7, 9</text>`;
   return `<figure class="gdia"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hansen 10x10 set-up">${g}</svg><figcaption><b>Set-up:</b> two lanes about 2 yd apart, each ${d} yd long. Gates at both ends of Lane 1 only; cones at both ends of Lane 2.<br><b>How it runs:</b> rep 1 sprints down Lane 1 through the gates, slows down, steps into Lane 2 and becomes rep 2 back the other way. ${e?`A new rep starts every ${e} s (use the app's timer).`:'Self-paced: go again as soon as they are set.'} ${n} reps in all.<br><b>What to track:</b> stopwatch from the first GO to the moment rep ${n} finishes (big box), plus the gate times of the Lane 1 reps (gate box, spaces between).</figcaption></figure>`}
+/* ---------- CHANGE OF DIRECTION ---------- */
+const COD_KINDS=['cod5105','cod505','codreact'];
+const COD_IDS=new Set(['cod5105_l','cod5105_r','cod505_l','cod505_r','codreact_l','codreact_r','hq_5105_left','hq_5105_right']);
+function codView(){const b=(k,t,s)=>`<button type="button" class="hbtn pick" data-act="setup" data-id="${k}"><span class="ht">${t}</span><span class="hs">${s}</span></button>`;
+  return `<div class="section capstep"><div class="eyebrow">Which change of direction test?</div><div class="home eq" style="padding-block:4px 0">`
+  +b('cod5105','5-10-5 Pro Agility','Yards. 2 to 3 tries. Type each time in the Left start or Right start box. Best each side counts.')
+  +b('cod505','505 Test','10 yd run-in, timed 5 yd in and 5 yd out of a 180° turn. Left foot and right foot turns, best each side. Shows the left vs right difference and the COD deficit (how much time the turn costs).')
+  +b('codreact','Reactive Agility','Light or coach cue (left or right) at the start. Type each time in the box for the cued side. Shows the "reading the play" cost against today\'s 5-10-5.')
+  +`</div></div>`}
+function codNote(k){
+  if(k==='cod5105')return hqNote('<b>Set up:</b> 3 lines 5 yd apart. Athlete straddles the middle line.<br><b>How:</b> sprint 5 yd to one side and touch the line, 10 yd back the other way and touch, then 5 yd through the middle. Timing starts on first movement.<br><b>What to track:</b> 2 to 3 tries. Type each time in the box for the side they went first (Left start or Right start). Several tries can go in one box with spaces.');
+  if(k==='cod505')return hqNote('<b>Set up:</b> timing gate 10 yd from the start. Turn line 5 yd past the gate.<br><b>How:</b> sprint 10 yd into the gate, plant and turn 180° on the line off one foot, sprint back out through the gate. Time = 5 yd in plus 5 yd out.<br><b>What to track:</b> 2 to 3 turns off each foot. Left foot turn box and Right foot turn box. The app works out the left vs right difference and the COD deficit (505 minus the 10 yd sprint).');
+  if(k==='codreact')return hqNote('<b>How:</b> same course as the 5-10-5. A light or the coach points left or right at the start, so the athlete reads it and goes.<br><b>What to track:</b> type each time in the box for the side that was cued. If they ran the 5-10-5 the same day, the app shows how much reading the cue costs them.');
+  return ''}
+function sideBest(aid,id,d){const e=series(aid,id).find(p=>p.d===d);return e?e.v:null}
+function sprint10Ref(aid,d){for(const id of ['sprint10','sprint10_hk']){const v=sideBest(aid,id,d);if(v!=null)return{v,d,same:true}}
+  for(const id of ['sprint10','sprint10_hk']){const s=series(aid,id).filter(p=>p.d<=d);if(s.length)return{v:s[s.length-1].v,d:s[s.length-1].d,same:false}}
+  for(const id of ['sprint10','sprint10_hk']){const s=series(aid,id);if(s.length)return{v:s[s.length-1].v,d:s[s.length-1].d,same:false}}return null}
+const asym=(l,r)=>Math.abs(l-r)/Math.min(l,r)*100;
+/* derived COD numbers, one point per testing day */
+function codDerived(aid){const out=[];const D=(id,name,unit,dec,hockey,what,s)=>{if(s.length)out.push({m:{id,name,unit,better:'lower',cat:'cod',dec,hockey,what,derived:true},s})};
+  const days=id=>series(aid,id).map(p=>p.d);
+  const both=(a,b)=>[...new Set(days(a))].filter(d=>sideBest(aid,b,d)!=null);
+  D('d_505asym','505: Left vs Right Difference','%',1,'Turning just as well both ways, so nothing on the ice catches you on your weak side.','How much slower the weaker turn is than the stronger one, as a %. Lower is better.',
+    both('cod505_l','cod505_r').map(d=>{const v=asym(sideBest(aid,'cod505_l',d),sideBest(aid,'cod505_r',d));return{d,v,t:[v]}}));
+  [['l','Left'],['r','Right']].forEach(([k,L])=>{
+    D('d_cdef_'+k,`COD Deficit: ${L} Foot Turn`,'s',2,'How much time the turn costs you.',`505 ${L.toLowerCase()} foot turn minus the 10 yd sprint (same day, or the latest one). Lower is better.`,
+      series(aid,'cod505_'+k).map(p=>{const r=sprint10Ref(aid,p.d);if(!r)return null;const v=p.v-r.v;return{d:p.d,v,t:[v]}}).filter(Boolean));
+    D('d_rgap_'+k,`Reading The Play: Cued ${L}`,'s',2,'How much time reading the play costs you.',`Reactive agility cued ${L.toLowerCase()} minus the 5-10-5 ${L.toLowerCase()} start from the same day. Lower is better.`,
+      series(aid,'codreact_'+k).map(p=>{const f=sideBest(aid,'cod5105_'+k,p.d);if(f==null)return null;const v=p.v-f;return{d:p.d,v,t:[v]}}).filter(Boolean))});
+  return out}
+function sumFrom(m,s){if(!s.length)return null;const base=s[0].v,latest=s[s.length-1].v;let best=s[0].v;s.forEach(p=>{if(m.better==='lower'?p.v<best:p.v>best)best=p.v});
+  const pct=(s.length>1&&base)?((m.better==='lower'?base-latest:latest-base)/Math.abs(base)*100):null;return{s,base,latest,best,pct,n:s.length}}
+function codCard(m,a){if(!COD_IDS.has(m.id)||/^hq_/.test(m.id))return'';const d=U.date,g=id=>sideBest(a.id,id,d);
+  const pair=(lab,l,r)=>`<span>${lab}<b>${l!=null?l.toFixed(2):'-'} | ${r!=null?r.toFixed(2):'-'}</b><small>left | right</small></span>`;
+  let h='';
+  if(/^cod505/.test(m.id)){const l=g('cod505_l'),r=g('cod505_r'),sp=sprint10Ref(a.id,d);
+    h+=pair('505 best today',l,r);
+    if(l!=null&&r!=null)h+=`<span>Left vs right<b>${asym(l,r).toFixed(1)}%</b><small>${l<r?'left':'right'} turn is faster</small></span>`;
+    if(sp&&(l!=null||r!=null))h+=`<span>COD deficit<b>${l!=null?(l-sp.v).toFixed(2):'-'} | ${r!=null?(r-sp.v).toFixed(2):'-'}</b><small>How much time the turn costs you (10 yd ${sp.v.toFixed(2)}${sp.same?' today':' on '+fmtDate(sp.d)})</small></span>`;
+    else if(!sp)h+=`<span>COD deficit<b>-</b><small>Needs a 10 yd sprint on file</small></span>`}
+  if(/^cod5105/.test(m.id)){const l=g('cod5105_l'),r=g('cod5105_r');h+=pair('5-10-5 best today',l,r);if(l!=null&&r!=null)h+=`<span>Left vs right<b>${asym(l,r).toFixed(1)}%</b><small>${l<r?'left':'right'} start is faster</small></span>`}
+  if(/^codreact/.test(m.id)){const l=g('codreact_l'),r=g('codreact_r'),fl=g('cod5105_l'),fr=g('cod5105_r');h+=pair('Reactive best today',l,r);
+    if((l!=null&&fl!=null)||(r!=null&&fr!=null))h+=`<span>Reading the play cost<b>${l!=null&&fl!=null?'+'+(l-fl).toFixed(2):'-'} | ${r!=null&&fr!=null?'+'+(r-fr).toFixed(2):'-'}</b><small>reactive minus today's 5-10-5</small></span>`;
+    else h+=`<span>Reading the play cost<b>-</b><small>Run a 5-10-5 today to see it</small></span>`}
+  return `<div class="cmjc"><div class="cmjc-h">Change of direction</div><div class="cmjc-g">${h}</div></div>`}
 function tenxView(){
   return `<div class="section capstep"><div class="eyebrow">Which 10x10?</div><div class="home eq" style="padding-block:4px 0">
   <button type="button" class="hbtn pick wide" data-act="setup" data-id="hansen"><span class="ht">Hansen 10x10</span><span class="hs">Turnaround conditioning. Sprint the distance, slow down, step into the next lane and sprint back, on a clock (a new rep every few seconds) or self-paced. Records total set time from the stopwatch plus any reps that ran through the gates.</span></button>
@@ -789,7 +843,7 @@ function tenxView(){
 /* ---------- TEST SETUP (sprint, bike, VBT) ---------- */
 const SETUP={
   sled:{rows:[{key:'sledType',label:'Sled',opts:['drag','sklz'],f:v=>({drag:'EMPWR Drag Sled',sklz:'SKLZ Sled'})[v],def:'drag'},{key:'sledPct',label:'Load zone (% of body weight, total sled load)',opts:[18,45,89,133],f:v=>({18:'Technique 18%',45:'Speed-strength 45%',89:'Power 89%',133:'Strength-speed 133%'})[v],def:18,custom:'%'},{key:'sledDist',label:'Distance',opts:[10,20,30],f:v=>v+' yd',def:20,custom:'yd'},{key:'sledW',label:'Empty weight of this sled (so the app can tell you the plates to add)',opts:[0],f:v=>'Not set',def:0,custom:'lb'}]},
-  ift:{rows:[]},hq_bj:{rows:[]},hq_mb:{rows:[]},hq_agil:{rows:[]},hq_chin:{rows:[]},hq_hw:{rows:[]},
+  ift:{rows:[]},hq_bj:{rows:[]},hq_mb:{rows:[]},hq_agil:{rows:[]},hq_chin:{rows:[]},hq_hw:{rows:[]},cod5105:{rows:[]},cod505:{rows:[]},codreact:{rows:[]},
   hansen:{rows:[{key:'hzDist',label:'Sprint distance',opts:[10,15,20],f:v=>v+' yd',def:10,custom:'yd'},{key:'hzEvery',label:'A new rep starts every',opts:[6,10,20,0],f:v=>+v?v+' s':'Self-paced',def:6,custom:'s'},{key:'hzReps',label:'Reps in the set',opts:[10,5],f:v=>v+' reps',def:10,custom:'reps'}]},
   rsa:{rows:[{key:'rsaDist',label:'Sprint distance',opts:[10],f:v=>v+' yd',def:10,custom:'yd'},{key:'rsaRest',label:'A new sprint starts every',opts:[20,30,45],f:v=>v+' s',def:30,custom:'s'}]},
   sprint:{rows:[{key:'sprintStart',label:'Start',opts:['std','hk','lat','xo','fly','curve'],f:v=>SPRINT_STARTS[v].name,def:'std'},{key:'sprintDist',label:'Timed distance',opts:[5,10,20,30,40],f:v=>v+' yd',def:10,custom:'yd'},{key:'sprintLead',label:'Run-in before the first gate',opts:[3,5,10,15,20],f:v=>v+' yd',def:10,custom:'yd',onlyCurve:true},{key:'sprintSplit',label:'Split gate (optional, records a split time too)',opts:[0,5,10,20],f:v=>v?v+' yd':'None',def:0,custom:'yd'}]},
@@ -840,12 +894,13 @@ function sprintPresetsView(){const cur=spCur(),L=spList();const saved=L.some(x=>
    +(saved?'':`<button type="button" class="hbtn chooser txt sp-save" data-act="sp-save" ${canWrite&&db?'':'disabled'}><span class="ht">+ Save current setup</span></button>`)+`</div>`}
 function setupView(kind){
   if(kind==='tenx')return tenxView();
+  if(kind==='cod')return codView();
   if(kind==='hq')return hqView();
   if(kind==='rot')return rotSetupView();
   const rows=setupRows(kind);
   const spec=testSpec(kind);
   let top=`<div class="setup-go home"><button type="button" class="hbtn primary" data-act="setup-go"><span class="ht">${esc(spec.label)} →</span><span class="hs">Records ${esc(spec.fields.map(f=>f.short).join(', '))}. Tap to pick the team</span></button></div>`;
-  let h=`<div class="section capstep">`+top+(kind==='sprint'?sprintPresetsView():'')+((kind==='rsa'||kind==='hansen')?gateDiagram(kind):HQ_KINDS.includes(kind)?hqProto(kind):kind==='sled'?sledNote():'');
+  let h=`<div class="section capstep">`+top+(kind==='sprint'?sprintPresetsView():'')+((kind==='rsa'||kind==='hansen')?gateDiagram(kind):HQ_KINDS.includes(kind)?hqProto(kind):kind==='sled'?sledNote():COD_KINDS.includes(kind)?codNote(kind):'');
   rows.forEach(r=>{const cur=sv(r.key,r.def);
     h+=`<div class="eyebrow">${esc(r.label)}</div><div class="chooser-row">`+r.opts.map(v=>`<button type="button" class="hbtn chooser ${/^[0-9]/.test(r.f(v))?'':'txt'}" data-act="set-opt" data-k="${r.key}" data-v="${esc(v)}" aria-pressed="${String(v)===String(cur)}"><span class="ht">${esc(r.f(v))}</span></button>`).join('');
     if(r.custom)h+=`<label class="hbtn chooser custom" aria-pressed="${!r.opts.map(String).includes(String(cur))}"><span class="hs">Other</span><input type="number" inputmode="decimal" min="0" step="${r.custom==='mi'?'0.5':'any'}" id="c_${r.key}" data-k="${r.key}" class="setc" placeholder="${r.custom}" value="${r.opts.map(String).includes(String(cur))?'':esc(cur)}" data-fresh="1"></label>`;
@@ -872,6 +927,15 @@ function testSpec(kind){
   if(kind==='sled'){const pc=Math.max(1,Math.round(+sv('sledPct',18))),d=Math.max(1,Math.round(+sv('sledDist',20)));const ty=sledType(),TN=ty==='sklz'?'SKLZ Sled':'Drag Sled';const Z={18:'Technique',45:'Speed-Strength',89:'Power',133:'Strength-Speed'}[pc];
     return{label:`${TN} sprint ${d} yd at ${pc}% body weight`,fields:[{id:`sled${d}_p${pc}${ty==='sklz'?'_sklz':''}`,short:'time',doc:{name:`${d} Yard ${TN} Sprint @ ${pc}% BW${Z?' ('+Z+')':''}`,sledType:ty,unit:'s',better:'lower',cat:'speed',dec:2,order:11+d/100+pc/100000,sledPct:pc,hockey:'Pushing through contact and winning the first strides with someone on your back.',what:`Time over ${d} yards towing a sled loaded to ${pc}% of body weight (total sled load, rounded to the nearest 5 lb).`}}]}}
   if(kind==='ift')return{label:'30-15 IFT (28 m)',fields:[{id:'ift3015_vift',short:'VIFT (km/h)',doc:{name:'30-15 IFT: Final Speed',unit:'km/h',better:'higher',cat:'conditioning',dec:1,order:14,hockey:'How fit you are for repeated hard shifts. A higher final speed means you recover faster between efforts.',what:'VIFT: speed of the last stage fully completed on the 30-15 Intermittent Fitness Test, Hockey Québec 28 m version (start 10 km/h, 30 s run, 15 s walk).'}}]};
+  if(kind==='cod5105'){const H='Stopping, turning and going again. Quick cuts to get to a loose puck.';return{label:'5-10-5 Pro Agility',fields:[
+    {id:'cod5105_l',short:'left start',doc:{name:'5-10-5 Pro Agility: Left Start',unit:'s',better:'lower',cat:'cod',dec:2,order:16,hockey:H,what:'5-10-5 yd shuttle, first move to the left. 2 to 3 tries, best counts.'}},
+    {id:'cod5105_r',short:'right start',doc:{name:'5-10-5 Pro Agility: Right Start',unit:'s',better:'lower',cat:'cod',dec:2,order:16.1,hockey:H,what:'5-10-5 yd shuttle, first move to the right. 2 to 3 tries, best counts.'}}]}}
+  if(kind==='cod505'){const H='Stopping hard and turning back up ice. Winning the race back to your own net.';return{label:'505 Test',fields:[
+    {id:'cod505_l',short:'left foot turn',doc:{name:'505: Left Foot Turn',unit:'s',better:'lower',cat:'cod',dec:2,order:16.2,hockey:H,what:'10 yd run-in, timed 5 yd in and 5 yd out of a 180° turn off the left foot. 2 to 3 tries, best counts.'}},
+    {id:'cod505_r',short:'right foot turn',doc:{name:'505: Right Foot Turn',unit:'s',better:'lower',cat:'cod',dec:2,order:16.3,hockey:H,what:'10 yd run-in, timed 5 yd in and 5 yd out of a 180° turn off the right foot. 2 to 3 tries, best counts.'}}]}}
+  if(kind==='codreact'){const H='Reading the play and reacting. Going the right way the moment the puck moves.';return{label:'Reactive Agility',fields:[
+    {id:'codreact_l',short:'cued left',doc:{name:'Reactive Agility: Cued Left',unit:'s',better:'lower',cat:'cod',dec:2,order:16.4,hockey:H,what:'Light or coach cue at the start, athlete does not know the direction ahead. Cued left. Best counts.'}},
+    {id:'codreact_r',short:'cued right',doc:{name:'Reactive Agility: Cued Right',unit:'s',better:'lower',cat:'cod',dec:2,order:16.5,hockey:H,what:'Light or coach cue at the start, athlete does not know the direction ahead. Cued right. Best counts.'}}]}}
   if(kind==='hq_bj')return{label:'Broad Jump',fields:[{id:'hq_broadjump_cm',short:'distance (cm), 3 tries',doc:{name:'Broad Jump',unit:'cm',better:'higher',cat:'power',dec:0,order:26,hockey:'Leg power going forward. Your first explosive push off the ice.',what:'Standing broad jump, two feet, arm swing allowed. Measured in cm to the heel closest to the line. Best of 3 (Hockey Québec protocol).'}}]};
   if(kind==='hq_mb')return{label:'Seated Med Ball Throw (8 lb)',fields:[{id:'hq_medball8_cm',short:'distance (cm), 3 tries',doc:{name:'Seated Med Ball Throw (8 lb)',unit:'cm',better:'higher',cat:'power',dec:0,order:27,hockey:'Upper body power. Pushing off checks and winning board battles.',what:'Seated chest throw with an 8 lb ball, back on the wall, feet 60 cm apart. Distance from the wall in cm. Best of 3 (Hockey Québec protocol).'}}]};
   if(kind==='hq_agil')return{label:'5-10-5 Pro Agility',fields:[
@@ -1132,7 +1196,7 @@ function vReport(){
   if(most)h+=`<div class="mi"><div><div class="eyebrow">Most improved</div><div class="big">+${most.sm.pct.toFixed(1)}%</div></div><div style="flex:1;min-width:200px"><h3>${esc(most.m.name)}</h3><div class="hockey">${esc(most.m.hockey||'')}</div><div class="what">${fmt(most.m,most.sm.base)} → ${fmt(most.m,most.sm.latest)} ${esc(most.m.unit)}</div></div></div>`;
   h+=`<div class="row"><button class="btn red" data-act="export-rc" ${ms.length?'':'disabled'}>Save report card (.html)</button><span class="muted" style="font-size:12px">A standalone file you can text or email to the athlete and parents.</span></div></div>`;
   if(!ms.length)return h+`<div class="section"><div class="empty">No results recorded for ${esc(a.first||'this athlete')} yet.</div></div>`;
-  h+=`<div class="section"><div class="grid g-cards">`+ms.map(({m,sm})=>metricCard(a,m,sm,true)).join('')+`</div></div>`;
+  h+=`<div class="section">${rcSections(a,true)}</div>`;
   return h;
 }
 /* ---------- TEAM REPORT (all time) ---------- */
@@ -1162,17 +1226,39 @@ function teamReport(teamId){
     <div class="what">Line = team average on each testing day (${esc(m.unit)}). Table sorted best to worst.</div>
     <details class="x" open><summary>Every athlete (${b.rows.length})</summary><div class="scroll"><table class="t"><thead><tr><th>Athlete</th><th>First</th><th>Latest</th><th>Best</th><th>Change</th></tr></thead><tbody>${b.rows.map(r=>`<tr><td><button type="button" class="btn ghost sm" style="border:0;padding:2px 4px" data-act="rc-open" data-id="${r.a.id}">${esc(fullName(r.a))}</button></td><td>${fmt(m,r.sm.base)}</td><td>${fmt(m,r.sm.latest)}</td><td><b>${fmt(m,r.sm.best)}</b></td><td>${r.sm.pct==null?'<span class="muted">1 test</span>':r.sm.pct>=0?`<span class="chip good">+${r.sm.pct.toFixed(1)}%</span>`:`<span class="chip warn">${r.sm.pct.toFixed(1)}%</span>`}</td></tr>`).join('')}</tbody></table></div></details></article>`}).join('')+`</div></div>`;
   return h}
+/* ---------- REPORT CARD CATEGORIES ----------
+   Strength, Power, Speed, Change Of Direction, Resiliency (then Body).
+   Each test gets one positive tag: Awesome At (latest is their best, or top third of their team),
+   Improving (better than their first test), Next Up (where the next block goes). */
+const RC_CATS=[['strength','Strength','How much force you can make.'],['power','Power','How fast you put that force into the ground.'],['speed','Speed','How fast you get going and how fast you move.'],['cod','Change Of Direction','How fast you stop, turn and go again.'],['res','Resiliency','How well it all holds up when you get tired, shift after shift.'],['body','Body','Growth over the season.']];
+function rcCat(m){if(m.cat==='cod'||COD_IDS.has(m.id))return'cod';if(m.cat==='conditioning')return'res';return['strength','power','speed','body'].includes(m.cat)?m.cat:'power'}
+function rcTag(a,m,sm){if(m.better==='none')return null;
+  const t=a.teamId?rosterOf(a.teamId):[];let top=false;
+  if(!m.derived&&t.length>=4){const bests=t.map(x=>{const q=summary(x.id,m.id);return q?q.best:null}).filter(v=>v!=null);
+    if(bests.length>=4){const better=bests.filter(v=>m.better==='lower'?v<sm.best:v>sm.best).length;top=better<bests.length/3}}
+  if(top||(sm.n>1&&sm.latest===sm.best&&sm.pct>0))return['awesome','Awesome At'];
+  if(sm.pct!=null&&sm.pct>0)return['improving','Improving'];
+  return['next','Next Up']}
+function rcItems(a){return metricsList().map(m=>({m,sm:summary(a.id,m.id)})).filter(x=>x.sm).concat(codDerived(a.id).map(x=>({m:x.m,sm:sumFrom(x.m,x.s)})))}
+function rcSections(a,editable){const items=rcItems(a);
+  return RC_CATS.map(([k,lab,sub])=>{const its=items.filter(x=>rcCat(x.m)===k);if(!its.length)return'';
+    const pcts=its.map(x=>x.sm.pct).filter(v=>v!=null);const avg=pcts.length?pcts.reduce((x,y)=>x+y,0)/pcts.length:null;
+    const groups={awesome:[],improving:[],next:[],none:[]};its.forEach(x=>{const tg=rcTag(a,x.m,x.sm);x.tag=tg;groups[tg?tg[0]:'none'].push(x)});
+    const G=[['awesome','Awesome At'],['improving','Improving'],['next','Next Up'],['none','']].filter(([g])=>groups[g].length);
+    return `<section class="rccat"><div class="rccat-h"><div><h2>${esc(lab)}</h2><div class="rccat-sub">${esc(sub)}</div></div>${avg!=null&&avg>0?`<div class="rccat-pct up">+${avg.toFixed(1)}%<small>since Day 1</small></div>`:`<div class="rccat-pct"><small>${avg==null?'Baseline set':'Where your next block goes'}</small></div>`}</div>
+      <div class="rctags">${G.filter(([g])=>g!=='none').map(([g,l])=>`<span class="rctag ${g}">${l}: ${groups[g].map(x=>esc(x.m.name.replace(/: Jump Height$/,''))).join(', ')}</span>`).join('')}</div>
+      <div class="grid g-cards">${G.map(([g])=>groups[g].map(x=>metricCard(a,x.m,x.sm,editable&&!x.m.derived,x.tag)).join('')).join('')}</div></section>`}).join('')}
 function deltaChip(m,sm){if(sm.pct==null)return sm.n>1?`<span class="chip">${fmt(m,sm.latest-sm.base)} ${esc(m.unit)}</span>`:'<span class="chip">Baseline set</span>';
   if(Math.abs(sm.pct)<0.05)return'<span class="chip">No change</span>';
   return sm.pct>0?`<span class="chip good">▲ ${sm.pct.toFixed(1)}% better</span>`:`<span class="chip warn">▼ ${Math.abs(sm.pct).toFixed(1)}%</span>`}
-function metricCard(a,m,sm,editable){
+function metricCard(a,m,sm,editable,tag){
   const isDrop=m.agg==='drop',pc=isDrop?'%':'',lp=sm.s[sm.s.length-1];
   const avgOf=t=>t.reduce((x,y)=>x+y,0)/t.length;
   const tStats=isDrop?`<div class="kv"><div><div class="l">Best sprint (latest)</div><div class="v">${Math.min(...lp.t).toFixed(2)} s</div></div><div><div class="l">Average (latest)</div><div class="v">${avgOf(lp.t).toFixed(2)} s</div></div><div><div class="l">Fastest ever</div><div class="v">${Math.min(...[].concat(...sm.s.map(p=>p.t))).toFixed(2)} s</div></div></div>`:'';
   const rows=isDrop
     ?`<thead><tr><th>Date</th><th>Sprint times (s)</th><th>Best</th><th>Avg</th><th>Drop-off</th></tr></thead><tbody>${sm.s.slice().reverse().map(p=>`<tr><td>${esc(fmtDateY(p.d))}</td><td>${p.t.map((r,i)=>`${(+r).toFixed(2)}${canWrite&&editable?` <button class="btn ghost sm" style="padding:0 5px;border:0" data-act="rc-del" data-a="${a.id}" data-m="${m.id}" data-d="${p.d}" data-i="${i}" aria-label="Delete sprint">×</button>`:''}`).join(' · ')}</td><td>${Math.min(...p.t).toFixed(2)}</td><td>${avgOf(p.t).toFixed(2)}</td><td><b>${fmt(m,p.v)}%</b></td></tr>`).join('')}</tbody>`
     :`<thead><tr><th>Date</th><th>Reps</th><th>${m.agg==='avg'?'Avg':'Best'}</th></tr></thead><tbody>${sm.s.slice().reverse().map(p=>`<tr><td>${esc(fmtDateY(p.d))}</td><td>${p.t.map((r,i)=>`${fmt(m,r)}${canWrite?` <button class="btn ghost sm" style="padding:0 5px;border:0" data-act="rc-del" data-a="${a.id}" data-m="${m.id}" data-d="${p.d}" data-i="${i}" aria-label="Delete rep">×</button>`:''}`).join(' · ')}</td><td><b>${fmt(m,p.v)}</b></td></tr>`).join('')}</tbody>`;
-  return `<article class="card"><div class="metric-head"><div><div class="eyebrow">${esc(m.cat||'')}</div><h3>${esc(m.name)}</h3></div>${deltaChip(m,sm)}</div>
+  return `<article class="card"><div class="metric-head"><div><div class="eyebrow">${tag?`<span class="rctag ${tag[0]}">${tag[1]}</span>`:esc(m.cat||'')}</div><h3>${esc(m.name)}</h3></div>${deltaChip(m,sm)}</div>
    ${m.hockey?`<div class="hockey"><b>On the ice:</b> ${esc(m.hockey)}</div>`:''}
    ${lineChart(m,sm.s)}
    <div class="kv"><div><div class="l">${isDrop?'First drop-off':'Baseline'}</div><div class="v">${fmt(m,sm.base)}${pc}</div></div><div><div class="l">${isDrop?'Latest drop-off':'Latest'}</div><div class="v">${fmt(m,sm.latest)}${pc}</div></div><div><div class="l">${isDrop?'Best drop-off':'Best'}</div><div class="v">${fmt(m,sm.best)}${pc}</div></div></div>
@@ -1201,13 +1287,14 @@ function exportReport(a){
 .hockey{font-size:13px;color:#3D4452}.what{font-size:12px;color:#646B79}.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kv div{background:#F4F5F7;border-radius:8px;padding:8px}.kv .l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#646B79}.kv .v{font-weight:700}
 svg.chart{width:100%;height:auto;display:block}svg.chart text{fill:#646B79;font-size:9px;font-family:Montserrat,sans-serif}
 .share{margin:26px 0;background:#12161F;color:#fff;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}.share .l{width:110px;color:#fff}.share h3{font-size:30px}.share .row{display:flex;justify-content:space-between;border-bottom:1px solid #2E3545;padding:6px 0;font-weight:600}.share .row b{color:#EF6A5D}
+.rccat{margin:26px 0}.rccat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid #12161F;padding-bottom:8px;margin-bottom:10px}.rccat-h h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:34px;margin:0;letter-spacing:.04em}.rccat-sub{font-size:13px;color:#646B79}.rccat-pct{font-family:"Bebas Neue",Impact,sans-serif;font-size:36px;line-height:1;text-align:right}.rccat-pct.up{color:#18864B}.rccat-pct small{display:block;font-family:Montserrat,sans-serif;font-size:11px;color:#646B79}.rctags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.rctag{border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:none}.rctag.awesome{background:#DCEFE4;color:#14532D}.rctag.improving{background:#E3ECFB;color:#1E3A8A}.rctag.next{background:#FDE7E4;color:#9F2A1F}.grid.g-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px;padding-top:14px;border-top:1px solid #DDE0E6;font-size:12px;color:#646B79}.foot a{color:#646B79}.pp{width:110px;color:#EB5345}`;
   const top3=improved.slice(0,3);
   const body=`<div class="w"><div class="top"><span class="l">${LOGO_SVG}</span><span class="eyebrow">Testing at EMPWR</span></div>
   <div class="cover"><div class="script">Progress Report</div><h1>${esc(fullName(a))}</h1><div class="k">${esc([o.name,t.name,a.position].filter(Boolean).join(' · '))} · ${esc(fmtDateY(today()))}</div></div>
   ${most?`<div class="mi"><div><div class="eyebrow">Most improved</div><div class="big">+${most.sm.pct.toFixed(1)}%</div></div><div style="flex:1;min-width:200px"><h3 style="font-size:26px">${esc(most.m.name)}</h3><div class="hockey">${esc(most.m.hockey||'')}</div><div class="what">${fmt(most.m,most.sm.base)} → ${fmt(most.m,most.sm.latest)} ${esc(most.m.unit)}</div></div></div>`:''}
   <p class="hockey">${improved.length} of ${imp.length} tested qualities got better this block.</p>
-  <div class="g">${ms.map(({m,sm})=>metricCard(a,m,sm,false)).join('').replace(/var\(--accent\)/g,'#EB5345').replace(/var\(--line\)/g,'#DDE0E6').replace(/var\(--muted\)/g,'#646B79').replace(/var\(--bg\)/g,'#FFFFFF')}</div>
+  <div>${rcSections(a,false).replace(/var\(--accent\)/g,'#EB5345').replace(/var\(--line\)/g,'#DDE0E6').replace(/var\(--muted\)/g,'#646B79').replace(/var\(--bg\)/g,'#FFFFFF')}</div>
   ${top3.length?`<div class="share"><span class="l">${LOGO_SVG}</span><div class="eyebrow" style="color:#9AA1AF">Share your hard work with your friends</div><h3>${esc(a.first||fullName(a))} got better</h3>${top3.map(x=>`<div class="row"><span>${esc(x.m.name)}</span><b>+${x.sm.pct.toFixed(1)}%</b></div>`).join('')}<div class="script" style="font-size:28px">Pitter Patter Make It Matter</div></div>`:''}
   <div class="foot"><div>EMPWR Fitness and Sports Training<br><a href="https://empwrfast.com">empwrfast.com</a></div><span class="pp">${PP_SVG}</span></div></div>`;
   const doc=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fullName(a))} · EMPWR Progress Report</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&family=Mr+Dafoe&display=swap"><style>${css}</style></head><body>${body}</body></html>`;
