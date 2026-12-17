@@ -311,6 +311,31 @@ body.tvmode .wrap{max-width:none;padding:0}
 .rl-row[hidden],.empty[hidden]{display:none}
 .rsearch{margin:6px 0 10px}.rsearch input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rq-add{margin-top:10px}
+@media (max-width:999.98px){.capwrap,.capleft,.capright{display:contents}.jn-side{display:none}}
+@media (min-width:1000px){.wrap:has(.capwrap.has-entry){max-width:1480px}.capwrap.has-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,460px);gap:20px;align-items:start}
+ .capwrap.has-entry .jn-top{display:none}.capright{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px}.capright .jn-side .section{margin:0;padding:0}.capright .justnow{grid-template-columns:1fr;padding:12px 16px}.capright .justnow .jn-val{font-size:clamp(56px,6vw,96px)}.capright .entry{position:static;margin:0;border:2px solid var(--ink);border-radius:16px;box-shadow:none;max-height:calc(100vh - 20px);overflow:auto}}
+.rview{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.seg{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;min-height:44px}
+.seg[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.seg b{margin-left:4px}.seg.edit{margin-left:auto}
+.upbar{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin:6px 0 10px}
+.up{border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:2px;border:2px solid var(--line);background:var(--surface);min-width:0}
+.up-k{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--muted)}
+.up-n{font-family:var(--display);font-size:clamp(20px,2.6vw,36px);line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.up-n i{font-style:normal;color:var(--accent)}
+.up.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}.up.now .up-k{color:#EF6A5D}
+.up.next{border-color:var(--accent)}.up.next .up-k{color:var(--accent)}
+.pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
+.pl{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:8px 12px;min-height:62px;cursor:pointer}
+.pl[hidden]{display:none}
+.pl-num{grid-row:1 / span 2;font-family:var(--display);font-size:30px;line-height:1;min-width:1.4em;text-align:center;color:var(--muted)}
+.pl-name{font-size:15px;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-right:34px;overflow-wrap:anywhere}.pl-name b{font-weight:800}
+.pl-sub{font-size:12px;color:var(--muted)}
+.pl-val{font-family:var(--display);font-size:24px;line-height:1}.pl-val small{font-family:var(--body);font-size:11px;color:var(--muted);margin-left:3px}.pl-val.pb{color:var(--good)}
+.pl-tag{position:absolute;top:6px;right:8px;font-size:10px;font-weight:800;letter-spacing:.12em}
+.pl.done{background:color-mix(in srgb,var(--good) 10%,var(--surface));border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.pl.done .pl-tag{color:var(--good);font-size:14px}
+.pl.next{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}.pl.next .pl-tag{color:var(--accent)}
+.pl.now{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pl.now .pl-num,.pl.now .pl-sub,.pl.now .pl-val small{color:color-mix(in srgb,var(--bg) 70%,transparent)}.pl.now .pl-tag{color:#EF6A5D}
+.pl.att.out{opacity:.45;border-style:dashed}.pl.att.in{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}.pl.att.in .pl-tag{color:var(--good)}.pl.att .pl-tag{font-size:10px}
+@media (max-width:640px){.upbar{grid-template-columns:1fr 1fr}.up.then{display:none}.pills{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.seg.edit{margin-left:0}}
 .cmjc{border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;flex-direction:column;gap:10px}
 .cmjc-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
 .cmjc-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cmjc-g span{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
@@ -574,30 +599,64 @@ function vCapture(){
   if(!t){const ts=teamsOf(o.id);
     return h+`<div class="section capstep"><h2>${isEmpwr(o)?'Group':'Team'}</h2><div class="home eq" style="padding-block:4px 0">`+ts.map(x=>`<button type="button" class="hbtn pick" data-act="pick-team" data-id="${x.id}"><span class="ht">${esc(x.name)}</span><span class="hs">${rosterOf(x.id).length} athletes${x.season?' · '+esc(x.season):''}</span></button>`).join('')+`</div>${ts.length?'':'<div class="empty">No teams in this org yet. Add one in Roster.</div>'}</div>`}
   const roster=rosterOf(t.id);
-  const todayOf=x=>{const e=series(x.id,m.id).find(p=>p.d===U.date);return e||null};
-  const done=roster.filter(todayOf).length;
-  h+=justNow(m,roster);
-  const curI=roster.findIndex(x=>x.id===U.athleteId);const nextId=roster.length?(curI>=0?roster[(curI+1)%roster.length].id:(roster.find(x=>!todayOf(x))||{}).id):null;
+  const V=capView(m,t.id);const todayOf=V.todayOf;
   const bike=!!avgwId();
-  h+=`<div class="section capstep"><div class="row" style="justify-content:space-between"><h2>Athlete</h2><span class="chip">${done} / ${roster.length} tested ${esc(fmtDate(U.date))}</span></div>
-   <div class="rsearch"><input type="search" id="rq" placeholder="Search ${roster.length} names" value="${esc(U.rq||'')}" autocomplete="off" aria-label="Search athletes"></div>
-   <div class="rlist"><div class="rl-head"><span></span><span>Athlete</span><span>Best</span><span>Today</span></div>`;
-  h+=roster.map(x=>{const e=todayOf(x);const tb=e?e.v:null;
+  const JN=justNow(m,roster);let L=JN?`<div class="jn-top">${JN}</div>`:'';
+  const here=V.here,show=V.list,done=show.filter(todayOf).length;
+  const nm=x=>`${x.number?`<span class="pl-num">${esc(x.number)}</span>`:''}`;
+  const upn=(lab,x,cls)=>x?`<div class="up ${cls}"><span class="up-k">${lab}</span><span class="up-n">${x.number?`<i>#${esc(x.number)}</i> `:''}${esc(fullName(x))}</span></div>`:'';
+  const cur=S.athletes[U.athleteId],nx=S.athletes[V.nextId],nx2=S.athletes[V.next2Id];
+  L+=`<div class="section capstep"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">${U.attEdit?'Who is here today?':esc(t.name)}</h2><span class="chip">${done} / ${show.length} done</span></div>`;
+  if(U.attEdit){
+    L+=`<p class="muted" style="margin:6px 0 10px;font-size:14px">Tap names to mark them here or not here. Anyone who gets a result saved today is marked here on their own.</p>
+     <div class="row" style="gap:8px;margin-bottom:10px"><button type="button" class="btn sm ghost" data-act="att-all">Everyone here</button><button type="button" class="btn sm ghost" data-act="att-none">Clear</button><button type="button" class="btn sm" data-act="att-done">Done (${here.size} here)</button></div>
+     <div class="pills">`+roster.map(x=>`<button type="button" class="pl att ${here.has(x.id)?'in':'out'}" data-act="att-toggle" data-id="${x.id}" aria-pressed="${here.has(x.id)}">${nm(x)}<span class="pl-name"><b>${esc(x.first||'')}</b> ${esc(x.last||'')}</span><span class="pl-tag">${here.has(x.id)?'HERE':'not here'}</span></button>`).join('')+`</div></div>`;
+    L+=sheetStatus(t.id,U.date);
+    return h+`<div class="capwrap">${`<div class="capleft">${L}</div>`}</div>`;
+  }
+  L+=`<div class="rview"><button type="button" class="seg" data-act="rview" data-v="here" aria-pressed="${V.mode==='here'}">Here today <b>${here.size}</b></button><button type="button" class="seg" data-act="rview" data-v="all" aria-pressed="${V.mode==='all'}">Whole team <b>${roster.length}</b></button><button type="button" class="seg edit" data-act="att-edit">✎ Who's here</button></div>
+   ${cur||nx?`<div class="upbar">${upn('NOW',cur,'now')}${upn(cur?'NEXT':'FIRST UP',nx,'next')}${upn('THEN',nx2,'then')}</div>`:''}
+   <div class="rsearch"><input type="search" id="rq" placeholder="Search ${show.length} names" value="${esc(U.rq||'')}" autocomplete="off" aria-label="Search athletes"></div>
+   ${V.mode==='here'&&!here.size?`<div class="empty">Nobody marked here yet. Save a result for each athlete (sprints first) or tap <b>Who's here</b>.</div>`:''}
+   <div class="pills">`;
+  L+=show.map(x=>{const e=todayOf(x);const tb=e?e.v:null;
     const prior=series(x.id,m.id).filter(p=>p.d<U.date);let pb=null;prior.forEach(p=>{if(isBetter(m,p.v,pb))pb=p.v});
     const isPB=tb!=null&&prior.length&&m.better!=='none'&&isBetter(m,tb,pb);
     const wk=bike?wpkOn(x.id,U.date):null,bwk=bike?bestWpk(x.id):null;
-    const st=x.id===U.athleteId?'<span class="rl-st now">NOW</span>':x.id===nextId?'<span class="rl-st next">NEXT</span>':e?'<span class="rl-st done">✓</span>':'<span></span>';
-    const best=bike?(bwk!=null?`${bwk.toFixed(2)}<small>W/kg</small>`:(pb!=null?`${fmt(m,pb)}<small>${esc(m.unit)}</small>`:'<span class="muted">-</span>')):(pb!=null?`${fmt(m,pb)}<small>${esc(m.unit)}</small>`:'<span class="muted">-</span>');
-    const today=!e?'':bike&&wk!=null?`<b>${wk.toFixed(2)}<small>W/kg</small></b><i>${fmt(m,tb)} ${esc(m.unit)}</i>`
-      :e.t.map(v=>`<b class="${v===tb&&e.t.length>1?'best':''} ${v===tb&&isPB?'pb':''}">${fmt(m,v)}</b>`).join('')+(isPB?'<i class="pbtag">PB</i>':'');
-    return `<button class="rl-row" data-n="${esc(norm(fullName(x)))}" ${U.rq&&!norm(fullName(x)).includes(norm(U.rq))?'hidden':''} data-act="pick-athlete" data-id="${x.id}" aria-pressed="${x.id===U.athleteId}">${st}<span class="rl-name">${esc(fullName(x))}</span><span class="rl-best">${best}</span><span class="rl-today">${today}</span></button>`}).join('');
-  h+=`</div><div class="empty rq-none" ${U.rq&&!roster.some(x=>norm(fullName(x)).includes(norm(U.rq)))?'':'hidden'}>No one on ${esc(t.name)} matches that name.</div>${roster.length?'':'<div class="empty">No athletes on this team yet.</div>'}
+    const st=x.id===U.athleteId?'now':x.id===V.nextId?'next':e?'done':'';
+    const tag=st==='now'?'NOW':st==='next'?'NEXT':e?'✓':'';
+    const best=bike&&bwk!=null?`Best ${bwk.toFixed(2)} W/kg`:pb!=null?`Best ${fmt(m,pb)} ${esc(m.unit)}`:'';
+    const today=!e?`<span class="pl-sub">${best}</span>`:bike&&wk!=null?`<span class="pl-val">${wk.toFixed(2)}<small>W/kg</small></span>`
+      :`<span class="pl-val ${isPB?'pb':''}">${fmt(m,tb)}<small>${esc(m.unit)}${e.t.length>1?' · '+e.t.length+' reps':''}${isPB?' · PB':''}</small></span>`;
+    return `<button type="button" class="pl ${st}" data-n="${esc(norm(fullName(x)+' '+(x.number||'')))}" ${U.rq&&!norm(fullName(x)+' '+(x.number||'')).includes(norm(U.rq))?'hidden':''} data-act="pick-athlete" data-id="${x.id}" aria-pressed="${x.id===U.athleteId}">${nm(x)}<span class="pl-name"><b>${esc(x.first||'')}</b> ${esc(x.last||'')}</span>${today}${tag?`<span class="pl-tag">${tag}</span>`:''}</button>`}).join('');
+  L+=`</div><div class="empty rq-none" ${U.rq&&!show.some(x=>norm(fullName(x)+' '+(x.number||'')).includes(norm(U.rq)))?'':'hidden'}>No one here matches that name.</div>${roster.length?'':'<div class="empty">No athletes on this team yet.</div>'}
    <details class="x rq-add"><summary>+ Add an athlete to ${esc(t.name)}</summary><form data-form="addAth" data-team="${t.id}" class="row" style="margin-top:8px"><input type="text" name="lines" placeholder="First Last" style="flex:1;min-width:180px" autocomplete="off"><button class="btn sm" ${canWrite&&db?'':'disabled'}>Add</button></form></details></div>`;
-
-  h+=sheetStatus(t.id,U.date);
-  if(a)h+=entryPanel(m,a);
-  return h;
+  L+=sheetStatus(t.id,U.date);
+  return h+`<div class="capwrap ${a?'has-entry':''}"><div class="capleft">${L}</div>${a?`<div class="capright">${JN?`<div class="jn-side">${JN}</div>`:''}${entryPanel(m,a)}</div>`:''}</div>`;
 }
+/* ---------- WHO'S HERE (attendance per team per day) ----------
+   Here = anyone with a result saved that day (any test, any team) or marked in by hand, minus anyone marked out.
+   Stored in config/att_<team>_<date> as {in:[], out:[]}. */
+function attId(tid,d){return 'att_'+tid+'_'+d}
+function savedOn(d){const set=new Set();
+  Object.values(S.logs).forEach(L=>{if(!L)return;const aid=L.athleteId||String(L.id||'').split('__')[0];[].concat(L.entries||[],L.hk||[]).forEach(e=>{if(e&&e.d===d&&e.t&&e.t.length)set.add(aid)})});
+  return set}
+function hereSet(tid,d){const doc=S.config[attId(tid,d)]||{};const inn=new Set(doc.in||[]),out=new Set(doc.out||[]);const sv2=savedOn(d);
+  return new Set(rosterOf(tid).filter(a=>!out.has(a.id)&&(inn.has(a.id)||sv2.has(a.id))).map(a=>a.id))}
+async function attSet(tid,d,ids,on){const k=attId(tid,d);const doc=S.config[k]||{};const inn=new Set(doc.in||[]),out=new Set(doc.out||[]);
+  ids.forEach(id=>{if(on){inn.add(id);out.delete(id)}else{out.add(id);inn.delete(id)}});
+  const nd={in:[...inn],out:[...out],updatedAt:Date.now()};S.config[k]=Object.assign({id:k},nd);try{await dset('config/'+k,nd)}catch(er){writeErr(er)}}
+function capView(m,tid){const roster=rosterOf(tid);const here=hereSet(tid,U.date);
+  const cmjIds=U.cmjRun?[CMJ0].concat(cmjLoadIds().map(x=>x.id)):null;
+  const todayOf=x=>{if(cmjIds){for(const id of cmjIds){const e=series(x.id,id).find(p=>p.d===U.date);if(e&&id===m.id)return e}for(const id of cmjIds){const e=series(x.id,id).find(p=>p.d===U.date);if(e)return Object.assign({},e)}return null}
+    const e=series(x.id,m.id).find(p=>p.d===U.date);return e||null};
+  const mode=U.rview||'all';
+  let list=mode==='here'?roster.filter(x=>here.has(x.id)||x.id===U.athleteId):roster;
+  const i=list.findIndex(x=>x.id===U.athleteId);const ord=i>=0?list.slice(i+1).concat(list.slice(0,i)):list;
+  const left=ord.filter(x=>!todayOf(x));const nextId=(left[0]||(i>=0?ord[0]:null)||{}).id||null;
+  const next2Id=(left[1]||{}).id||null;
+  return{list,here,mode,todayOf,nextId,next2Id}}
+
 function extraLabel(x){const n=x.name||'';const i=n.lastIndexOf(': ');return i>0?n.slice(i+2):n}
 /* ---------- 10x10 interval timer (optional, beeps on 3, 2, 1 and GO) ---------- */
 const RT={on:false,t0:0,every:30,n:10,lead:5,iv:null,ac:null,lastBeep:'',lastStarted:0};
@@ -634,7 +693,7 @@ function entryPanel(m,a){
   const EQ=extras.length>0&&!isDrop&&m.test!=='hansen';
   const exToday=x=>{const p=series(a.id,x.id).find(q=>q.d===U.date);return p?p.t.map(v=>fmt(x,v)).join(', '):''};
   return `<div class="entry" id="entry">
-   <div class="who"><div><div class="eyebrow">${esc(capTitle())} · ${esc(fmtDate(U.date))}</div><div class="name">${esc(fullName(a))}</div></div>
+   <div class="who"><div><div class="eyebrow">${esc(capTitle())} · ${esc(fmtDate(U.date))}</div><div class="name">${a.number?`<span style="color:var(--accent)">#${esc(a.number)}</span> `:''}${esc(fullName(a))}</div></div>
    <div class="stats"><span>Best ${esc(extraLabel(m).toLowerCase())}<br><b>${pb!=null?fmt(m,pb)+' '+esc(m.unit):'none yet'}</b></span><span>Last test<br><b>${last?fmt(m,last.v):'-'}</b> ${last?esc(fmtDate(last.d)):''}</span><span>Today<br><b>${td?fmt(m,td.v):'-'}</b></span>${avgwId()&&bestWpk(a.id)!=null?`<span>Best W/kg<br><b>${bestWpk(a.id).toFixed(2)}</b></span>`:''}</div></div>
    ${m.sledPct?sledLine(a,m):''}${cmjCard(m,a)}
    ${flash?`<div class="pb"><span class="chip good" style="font-size:14px;padding:6px 14px">NEW PERSONAL BEST</span></div>`:''}
@@ -1314,17 +1373,22 @@ app.addEventListener('click',async e=>{
     if(act==='sp-save'){c.push(spCur())}else{const x=spList()[+b.dataset.i];const j=c.findIndex(y=>spSame(y,x));if(j>=0)c.splice(j,1)}
     S.config.sprintPresets={id:'sprintPresets',list:c};render();try{await dset('config/sprintPresets',{list:c,updatedAt:Date.now()});toast(act==='sp-save'?'Preset saved':'Preset removed')}catch(er){writeErr(er)}return}
   else if(act==='setup-back'){U.setup=null}
-  else if(act==='setup-go'){const k=U.setup;U.cmjRun=k==='jump'&&cmjAuto();await startTest(k)}
+  else if(act==='setup-go'){const k=U.setup;U.cmjRun=k==='jump'&&cmjAuto();await startTest(k);if(U.teamId&&S.teams[U.teamId])U.rview=hereSet(U.teamId,U.date).size?'here':'all'}
   else if(act==='cmj-load'){await saveEntry(true);const v=+b.dataset.v;if(v)await cmjUse(v);else{U.fields=[CMJ0];U.metricId=CMJ0;if(!S.metrics[CMJ0])await cmjUse(0)}}
   else if(act==='go-org'){U.orgId='';U.teamId='';U.athleteId=''}
   else if(act==='go-team'){U.teamId='';U.athleteId='';U.rq=''}
   else if(act==='pick-metric'){U.metricId=id;U.fields=[id];U.athleteId=''}
   else if(act==='pick-bucket'){U.bucket=id;U.teamId='';U.athleteId='';if(id==='empwr'){const eo=list('orgs').find(isEmpwr);U.orgId=eo?eo.id:'';const ts=eo?teamsOf(eo.id):[];if(ts.length===1)U.teamId=ts[0].id}else U.orgId=''}
   else if(act==='pick-org'){U.orgId=id;U.teamId='';U.athleteId='';const ts=teamsOf(id);if(ts.length===1)U.teamId=ts[0].id}
-  else if(act==='pick-team'){U.teamId=id;U.athleteId='';U.rq=''}
+  else if(act==='pick-team'){U.teamId=id;U.athleteId='';U.rq='';U.rview=hereSet(id,U.date).size?'here':'all';U.attEdit=false}
+  else if(act==='rview'){U.rview=b.dataset.v;U.rq=''}
+  else if(act==='att-edit'){await saveEntry(true);U.attEdit=true;U.athleteId=''}
+  else if(act==='att-done'){U.attEdit=false;U.rview='here'}
+  else if(act==='att-toggle'){const on=!hereSet(U.teamId,U.date).has(id);await attSet(U.teamId,U.date,[id],on)}
+  else if(act==='att-all'||act==='att-none'){await attSet(U.teamId,U.date,rosterOf(U.teamId).map(x=>x.id),act==='att-all')}
   else if(act==='pick-athlete'){if(U.athleteId&&U.athleteId!==id)await saveEntry(true);U.athleteId=U.athleteId===id?'':id;U.rq='';pending.pbFlash=null;await cmjAutoPick()}
   else if(act==='close-athlete'){await saveEntry(true);U.athleteId=''}
-  else if(act==='next-athlete'){await saveEntry(true);document.querySelectorAll('#valIn,.xin').forEach(el=>el.value='');const r=rosterOf(U.teamId);const i=r.findIndex(x=>x.id===U.athleteId);U.athleteId=r.length?r[(i+1)%r.length].id:'';pending.pbFlash=null;await cmjAutoPick()}
+  else if(act==='next-athlete'){await saveEntry(true);document.querySelectorAll('#valIn,.xin').forEach(el=>el.value='');const V=capView(S.metrics[U.metricId],U.teamId);U.athleteId=V.nextId||'';pending.pbFlash=null;await cmjAutoPick()}
   else if(act==='del-rep'){const m=S.metrics[U.metricId];try{await removeTrial(U.athleteId,m.id,U.date,+b.dataset.i)}catch(er){writeErr(er)}}
   else if(act==='tv-start'){U.tab='tvlive';try{const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(()=>{})}catch(e){}window.scrollTo(0,0)}
   else if(act==='tv-exit'){U.tab='tv';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
