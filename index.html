@@ -315,6 +315,11 @@ body.tvmode .wrap{max-width:none;padding:0}
 .rl-row[hidden],.empty[hidden]{display:none}
 .rsearch{margin:6px 0 10px}.rsearch input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rq-add{margin-top:10px}
+.homemain{display:flex;flex-direction:column;gap:14px;padding-block:24px 10px}
+.homemain .capbig{min-height:min(46vh,420px);padding:32px;justify-content:flex-end}.homemain .capbig .ht{font-size:clamp(64px,11vw,120px);line-height:.95}.homemain .capbig .hs{font-size:16px}
+.homesq{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.homesq .hbtn.sq{min-height:0;width:150px;height:150px;flex:0 0 auto;padding:12px;justify-content:center;align-items:center;text-align:center;border-radius:14px}.homesq .hbtn.sq .ht{font-size:22px;line-height:1.05}
+@media (max-width:640px){.homesq .hbtn.sq{width:calc(50% - 6px);height:96px}}
 .rccat{margin:22px 0 30px}.rccat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:10px}.rccat-h h2{margin:0;font-size:34px}.rccat-sub{font-size:13px;color:var(--muted)}
 .rccat-pct{font-family:var(--display);font-size:38px;line-height:1;text-align:right}.rccat-pct.up{color:var(--good)}.rccat-pct small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
 .rctags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.rctag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:none}
@@ -581,13 +586,10 @@ function vTvLive(){
   <div class="tvfoot"><span><i style="background:#43C47F"></i>Green: train as planned</span><span><i style="background:#F0A04B"></i>Yellow: 10 to 15% down</span><span><i style="background:#EF6A5D"></i>Red: over 15% down, check in</span><span class="pp" style="width:120px;color:#EB5345">${PP_SVG}</span></div></div>`}
 /* ---------- HOME ---------- */
 function vHome(){
-  const tiles=[
-    ['capture','Capture','Sprint, bike, jumps, VBT and rotational power, live on the floor','hbtn primary'],
-    ['report','Report Card','See an athlete\'s progress over the season','hbtn wide'],
-    ['racks','Rack Planner','Sort a team into Strength, Power and Reactive','hbtn'],
-    ['tv','Jump TV','Live jumps and today\'s leaderboard on the big screen','hbtn wide'],
-    ['roster','Roster','Teams and athletes','hbtn']];
-  return `<div class="section home eq">${tiles.map(([k,t,s,c])=>`<button type="button" class="${c}" data-act="go-tab" data-id="${k}"><span class="ht">${t}</span><span class="hs">${s}</span></button>`).join('')}<div style="grid-column:1/-1;text-align:center"><button type="button" class="btn ghost sm" data-act="go-tab" data-id="data">Imports, tests and settings</button></div></div>`;
+  const small=[['report','Report Card'],['racks','Rack Planner'],['tv','Jump TV'],['roster','Roster']];
+  return `<div class="section homemain"><button type="button" class="hbtn primary capbig" data-act="go-tab" data-id="capture"><span class="ht">Capture</span><span class="hs">Sprint, bike, jumps, VBT, change of direction and more, live on the floor</span></button>
+   <div class="homesq">${small.map(([k,t])=>`<button type="button" class="hbtn sq" data-act="go-tab" data-id="${k}"><span class="ht">${t}</span></button>`).join('')}</div>
+   <div style="text-align:center"><button type="button" class="btn ghost sm" data-act="go-tab" data-id="data">Imports, tests and settings</button></div></div>`;
 }
 function homeBar(){return `<div class="navbar"><button type="button" class="btn ghost" data-act="go-back">← Back</button>${U.tab==='capture'?'<button type="button" class="btn ghost" data-act="go-restart">Restart</button>':'<span></span>'}<button type="button" class="btn" data-act="go-home">Home</button></div>`}
 
