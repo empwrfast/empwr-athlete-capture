@@ -18,6 +18,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&family=Mr+Dafoe&display=swap">
 <style>
+@font-face{font-family:'Bebas Neue';src:url('font-bebas-neue.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Mr Dafoe';src:url('font-mr-dafoe.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('font-montserrat-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('font-montserrat-400.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('font-montserrat-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('font-montserrat-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url('font-montserrat-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+
 :root{
   --onyx:#12161F; --red:#EB5345; --white:#FFFFFF;
   --bg:#FFFFFF; --surface:#F4F5F7; --surface2:#E9EBEF; --line:#DDE0E6;
@@ -316,10 +324,21 @@ body.tvmode .wrap{max-width:none;padding:0}
 .rsearch{margin:6px 0 10px}.rsearch input{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .rq-add{margin-top:10px}
 .homemain{display:flex;flex-direction:column;gap:14px;padding-block:24px 10px}
-.homemain .capbig{min-height:min(46vh,420px);padding:32px;justify-content:flex-end}.homemain .capbig .ht{font-size:clamp(64px,11vw,120px);line-height:.95}.homemain .capbig .hs{font-size:16px}
-.homesq{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.homesq .hbtn.sq{min-height:0;width:150px;height:150px;flex:0 0 auto;padding:12px;justify-content:center;align-items:center;text-align:center;border-radius:14px}.homesq .hbtn.sq .ht{font-size:22px;line-height:1.05}
-@media (max-width:640px){.homesq .hbtn.sq{width:calc(50% - 6px);height:96px}}
+.capbig{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;text-align:left;min-height:min(52vh,460px);padding:clamp(22px,4vw,44px);border:0;border-radius:22px;background-color:#12161F;background-size:cover;background-position:right 30%;color:#fff;cursor:pointer;overflow:hidden;box-shadow:0 10px 30px rgba(18,22,31,.25);transition:transform .12s}
+.capbig:hover{transform:translateY(-2px)}.capbig:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.capbig::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:#EB5345}
+.cb-script{font-family:"Mr Dafoe",cursive;color:#EF6A5D;font-size:clamp(30px,4.5vw,48px);line-height:1;margin-bottom:-6px}
+.cb-title{font-family:var(--display);font-size:clamp(84px,14vw,168px);line-height:.85;letter-spacing:.03em}
+.cb-sub{font-family:var(--body);font-size:clamp(14px,1.6vw,17px);max-width:34em;opacity:.9;font-weight:500}
+.cb-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.cb-tools img{height:44px;width:auto;max-width:70px;object-fit:contain;background:rgba(255,255,255,.92);border-radius:10px;padding:5px}
+.cb-go{margin-left:auto;font-family:var(--body);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:14px;background:#EB5345;color:#fff;border-radius:999px;padding:12px 22px}
+.homesq{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.homesq .hbtn.sq{min-height:0;height:clamp(150px,17vw,200px);padding:14px;justify-content:flex-end;align-items:flex-start;text-align:left;border-radius:18px;gap:2px;position:relative;overflow:hidden;background:var(--surface)}
+.homesq .hbtn.sq svg{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:62%;height:auto}
+.homesq .hbtn.sq .ht{font-size:clamp(22px,2.4vw,30px);line-height:1;position:relative}.homesq .hbtn.sq .hs{font-size:11px;position:relative}
+.homesq .hbtn.sq.photo{background-size:cover;background-position:center;color:#fff;border-color:#12161F}.homesq .hbtn.sq.photo .hs{color:rgba(255,255,255,.85)}
+@media (max-width:640px){.homesq{grid-template-columns:repeat(2,minmax(0,1fr))}.cb-go{margin-left:0}}
 .rccat{margin:22px 0 30px}.rccat-h{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:10px}.rccat-h h2{margin:0;font-size:34px}.rccat-sub{font-size:13px;color:var(--muted)}
 .rccat-pct{font-family:var(--display);font-size:38px;line-height:1;text-align:right}.rccat-pct.up{color:var(--good)}.rccat-pct small{display:block;font-family:var(--body);font-size:11px;color:var(--muted)}
 .rctags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.rctag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:none}
@@ -585,10 +604,21 @@ function vTvLive(){
   <div class="tvboard"><div class="tvk">Today's leaderboard</div><ol>${done.slice(0,12).map((r,i)=>`<li><span class="tvrank">${i+1}</span><span class="tvn">${esc(fullName(r.a))}${r.isPB?' <span class="tvpbtag">PB</span>':''}</span><span class="tvb">${fmt(m,r.best)}</span>${zl(r)}</li>`).join('')||'<li class="tvempty">No jumps yet today</li>'}</ol></div></div>
   <div class="tvfoot"><span><i style="background:#43C47F"></i>Green: train as planned</span><span><i style="background:#F0A04B"></i>Yellow: 10 to 15% down</span><span><i style="background:#EF6A5D"></i>Red: over 15% down, check in</span><span class="pp" style="width:120px;color:#EB5345">${PP_SVG}</span></div></div>`}
 /* ---------- HOME ---------- */
+const HOME_ART={
+ report:`<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="8" width="92" height="74" rx="8" fill="#fff" stroke="#12161F" stroke-width="3"/><rect x="24" y="18" width="40" height="6" rx="3" fill="#12161F"/><polyline points="26,66 44,56 60,60 78,42 94,32" fill="none" stroke="#EB5345" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="32" r="6" fill="#EB5345"/><text x="96" y="24" text-anchor="end" font-family="Bebas Neue,Impact" font-size="15" fill="#18864B">+12%</text></svg>`,
+ racks:`<svg viewBox="0 0 120 90" aria-hidden="true">${[0,1,2].map(i=>{const x=14+i*34;const c=['#12161F','#EB5345','#646B79'][i];const l=['S','P','R'][i];return `<rect x="${x}" y="12" width="5" height="64" fill="${c}"/><rect x="${x+21}" y="12" width="5" height="64" fill="${c}"/><rect x="${x-4}" y="34" width="34" height="4" rx="2" fill="${c}"/><circle cx="${x-4}" cy="36" r="7" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${x+30}" cy="36" r="7" fill="none" stroke="${c}" stroke-width="3"/><text x="${x+13}" y="66" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="18" fill="${c}">${l}</text>`}).join('')}</svg>`,
+ roster:`<svg viewBox="0 0 120 90" aria-hidden="true">${[['7',10,14],['12',62,14],['3',10,50],['21',62,50]].map(([n,x,y],i)=>`<rect x="${x}" y="${y}" width="48" height="28" rx="8" fill="${i===0?'#12161F':'#fff'}" stroke="${i===1?'#EB5345':'#12161F'}" stroke-width="${i===1?3:2}"/><text x="${x+12}" y="${y+21}" text-anchor="middle" font-family="Bebas Neue,Impact" font-size="20" fill="${i===0?'#EB5345':'#646B79'}">${n}</text><rect x="${x+24}" y="${y+10}" width="18" height="4" rx="2" fill="${i===0?'#fff':'#12161F'}"/><rect x="${x+24}" y="${y+17}" width="12" height="3" rx="1.5" fill="${i===0?'#9AA1AF':'#9AA1AF'}"/>`).join('')}</svg>`};
 function vHome(){
-  const small=[['report','Report Card'],['racks','Rack Planner'],['tv','Jump TV'],['roster','Roster']];
-  return `<div class="section homemain"><button type="button" class="hbtn primary capbig" data-act="go-tab" data-id="capture"><span class="ht">Capture</span><span class="hs">Sprint, bike, jumps, VBT, change of direction and more, live on the floor</span></button>
-   <div class="homesq">${small.map(([k,t])=>`<button type="button" class="hbtn sq" data-act="go-tab" data-id="${k}"><span class="ht">${t}</span></button>`).join('')}</div>
+  const tools=[['plyomat-logo.jpg','Plyomat'],['dataplate-cut.png','GymAware x Ancore Data Plate'],['vitruve-cut.png','Vitruve'],['repone-cut.png','RepOne']];
+  const sq=(k,t,sub,art)=>`<button type="button" class="hbtn sq" data-act="go-tab" data-id="${k}">${art}<span class="ht">${t}</span><span class="hs">${sub}</span></button>`;
+  return `<div class="section homemain">
+   <button type="button" class="capbig" data-act="go-tab" data-id="capture" style="background-image:linear-gradient(90deg,rgba(18,22,31,.92) 0%,rgba(18,22,31,.72) 45%,rgba(18,22,31,.15) 100%),url('capture-hero.jpg')">
+    <span class="cb-script">Live on the floor</span>
+    <span class="cb-title">Capture</span>
+    <span class="cb-sub">Sprints, bike, jumps, VBT, change of direction. Pick the test, pick the team, type the number.</span>
+    <span class="cb-tools">${tools.map(([f,n])=>`<img src="${f}" alt="${esc(n)}" title="${esc(n)}">`).join('')}<span class="cb-go">Start →</span></span>
+   </button>
+   <div class="homesq">${sq('report','Report Card','Progress by athlete',HOME_ART.report)}${sq('racks','Rack Planner','Strength, power, reactive',HOME_ART.racks)}<button type="button" class="hbtn sq photo" data-act="go-tab" data-id="tv" style="background-image:linear-gradient(180deg,rgba(18,22,31,0) 30%,rgba(18,22,31,.9) 100%),url('plyomat-photo.jpg')"><span class="ht">Jump TV</span><span class="hs">Live jumps on the big screen</span></button>${sq('roster','Roster','Teams, names, numbers',HOME_ART.roster)}</div>
    <div style="text-align:center"><button type="button" class="btn ghost sm" data-act="go-tab" data-id="data">Imports, tests and settings</button></div></div>`;
 }
 function homeBar(){return `<div class="navbar"><button type="button" class="btn ghost" data-act="go-back">← Back</button>${U.tab==='capture'?'<button type="button" class="btn ghost" data-act="go-restart">Restart</button>':'<span></span>'}<button type="button" class="btn" data-act="go-home">Home</button></div>`}
